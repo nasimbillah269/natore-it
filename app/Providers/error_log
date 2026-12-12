@@ -1,0 +1,4 @@
+[23-Oct-2026 06:01:34 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\ServiceProvider' not found in /home/nit2bd/public_html/app/Providers/AppServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Providers/AppServiceProvider.php on line 7

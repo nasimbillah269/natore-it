@@ -1,0 +1,735 @@
+/* =========================================================
+   Natore-IT — inner pages theme (matches the home page UI)
+   Loaded on every page except the home page; everything is
+   scoped under body.nh-page and only restyles existing markup
+   (no text or images are removed).
+   ========================================================= */
+
+/* ---------- base ---------- */
+body.nh-page { background: #f7faff; }
+body.nh-page .nh-page-main { display: block; overflow-x: clip; }
+body.nh-page .nh-page-main .container { max-width: var(--nh-container); padding-left: var(--nh-gutter); padding-right: var(--nh-gutter); }
+body.nh-page .nh-page-main p { line-height: 1.75; }
+body.nh-page .nh-page-main a { transition: color .2s, background .2s, border-color .2s, box-shadow .2s, transform .2s; }
+body.nh-page .nh-page-main h1, body.nh-page .nh-page-main h2, body.nh-page .nh-page-main h3 { letter-spacing: -.3px; }
+
+/* ---------- page banner (keeps each page's own background photo) ---------- */
+body.nh-page .page-title-div {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff; text-align: center;
+  padding: 92px 20px 110px; background-size: cover !important; background-position: center !important;
+}
+body.nh-page .page-title-div::before { /* brand colour wash over the photo */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(700px 300px at 80% 0%, rgba(34, 195, 255, .35), transparent 60%),
+    linear-gradient(120deg, rgba(6, 18, 56, .94) 0%, rgba(10, 40, 120, .86) 55%, rgba(11, 92, 255, .72) 100%);
+}
+body.nh-page .page-title-div::after { /* soft wave into the page */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 60px; z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C 240 64 480 64 720 40 S 1200 4 1440 30 V60 H0Z' fill='%23f7faff'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+body.nh-page .page-title-div { background-color: #0a1c55; }
+body.nh-page .page-title-div h1, body.nh-page .page-title-div .nh-banner-title {
+  color: #fff; font-size: 40px; line-height: 1.2; font-weight: 700; text-transform: none; letter-spacing: -.5px;
+  margin: 0 auto 14px; max-width: 900px; text-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+body.nh-page .page-title-div p {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 7px 18px; border-radius: 999px; font-size: 14px;
+  color: #e6eeff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+body.nh-page .page-title-div p a { color: #9fd0ff; text-decoration: none; }
+body.nh-page .page-title-div p a:hover { color: #fff; }
+
+/* ---------- section titles ---------- */
+body.nh-page .hosting-price-package-div-title h2,
+body.nh-page .include-section h1,
+body.nh-page .section-title h2, body.nh-page .section-title h1 {
+  position: relative; color: var(--nh-ink); font-size: 32px; font-weight: 700; text-transform: none; letter-spacing: -.5px;
+  margin: 0 0 44px; padding-bottom: 16px; text-align: center;
+}
+body.nh-page .hosting-price-package-div-title h2::after,
+body.nh-page .include-section h1::after,
+body.nh-page .section-title h2::after, body.nh-page .section-title h1::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; border-radius: 3px; transform: translateX(-50%);
+  background: linear-gradient(90deg, #2f7bff, #22c3ff);
+}
+
+/* ---------- hosting comparison table ---------- */
+body.nh-page .hosting-price-package-div { margin: 70px 0 !important; }
+body.nh-page .hosting-price-package { overflow-x: auto; padding: 18px 4px 10px; }
+body.nh-page .hosting-price-package table.table {
+  margin: 0; min-width: 720px; border-collapse: separate; border-spacing: 0; background: #fff;
+  border: 1px solid #e6edf8; border-radius: 22px; box-shadow: 0 18px 50px rgba(16, 42, 100, .08);
+}
+body.nh-page .hosting-price-package table.table tr td {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid #eef2f9 !important;
+  padding: 0; font-size: 14px; vertical-align: middle; color: var(--nh-text);
+}
+body.nh-page .hosting-price-package table.table tr:last-child td { border-bottom: 0 !important; }
+body.nh-page .hosting-price-package table.table tr:nth-child(n+3):nth-child(even) td { background: #fbfcff !important; }
+/* highlighted middle ("best value") column */
+body.nh-page .hosting-price-package table.table tr td:nth-child(3) {
+  background: #f3f8ff !important; border-left: 1px solid #dce8ff !important; border-right: 1px solid #dce8ff !important;
+}
+body.nh-page .hosting-price-package table.table tr:first-child td:nth-child(3) { border-top: 2px solid #2f7bff !important; }
+body.nh-page .hosting-price-package table.table tr td span { display: block; padding: 14px 16px; text-align: center; background: transparent !important; color: var(--nh-text); }
+body.nh-page .hosting-price-package table.table tr td:first-child span { text-align: left !important; padding-left: 26px; color: var(--nh-ink); font-weight: 500; }
+body.nh-page .hosting-price-package table.table tr td span i.fa.fa-check {
+  width: 22px; height: 22px; line-height: 22px; font-size: 11px; border-radius: 50%; background: #e8f1ff; color: var(--nh-blue);
+}
+/* "best value" ribbon */
+body.nh-page .hosting-price-package table.table tr td span.best-value {
+  position: absolute; left: 50%; top: -15px; width: auto; margin: 0; padding: 5px 16px; transform: translateX(-50%);
+  border-radius: 999px; background: linear-gradient(135deg, #2f7bff, #22a8ff) !important; color: #fff; font-size: 11.5px;
+  font-weight: 600; letter-spacing: .6px; white-space: nowrap; box-shadow: 0 8px 18px rgba(47, 123, 255, .3);
+}
+/* plan headers */
+body.nh-page .starter-price, body.nh-page .business-price, body.nh-page .premium-price { padding: 30px 10px 6px; text-align: center; }
+body.nh-page .starter-price p, body.nh-page .business-price p, body.nh-page .premium-price p {
+  margin: 0 0 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #7a88a8;
+}
+body.nh-page .business-price p { color: var(--nh-blue); }
+body.nh-page .starter-price h2, body.nh-page .business-price h2, body.nh-page .premium-price h2,
+body.nh-page .starter-price-footer h2, body.nh-page .business-price-footer h2, body.nh-page .premium-price-footer h2 {
+  margin: 0; font-size: 34px; font-weight: 700; color: var(--nh-ink) !important; letter-spacing: -.5px; line-height: 1.1;
+}
+body.nh-page .business-price h2, body.nh-page .business-price-footer h2 { color: var(--nh-blue) !important; }
+body.nh-page .starter-price h2 span, body.nh-page .business-price h2 span, body.nh-page .premium-price h2 span,
+body.nh-page .starter-price-footer h2 span, body.nh-page .business-price-footer h2 span, body.nh-page .premium-price-footer h2 span {
+  display: inline !important; padding: 0 !important; font-size: 14px; font-weight: 500; color: #8a97b1 !important; background: none !important;
+}
+/* "choose perfect plan" cell (was a grey arrow box) */
+body.nh-page table.table tr td .fetured-text { background: none; margin: 0; padding: 18px 26px; text-align: left; }
+body.nh-page table.table tr td .fetured-text::after { display: none; }
+body.nh-page table.table tr td .fetured-text p { margin: 0 0 4px; font-size: 13px; color: #7a88a8; }
+body.nh-page table.table tr td .fetured-text h4 { margin: 0; font-size: 22px; font-weight: 700; color: var(--nh-ink); text-transform: none; }
+/* buy buttons */
+body.nh-page table.table tr td .starter-boynow, body.nh-page table.table tr td .business-boynow, body.nh-page table.table tr td .premium-boynow,
+body.nh-page .starter-price-footer, body.nh-page .business-price-footer, body.nh-page .premium-price-footer { padding: 6px 10px 26px; text-align: center; }
+body.nh-page .starter-price-footer, body.nh-page .business-price-footer, body.nh-page .premium-price-footer { padding-top: 26px; }
+body.nh-page table.table tr td .starter-boynow p, body.nh-page table.table tr td .business-boynow p, body.nh-page table.table tr td .premium-boynow p,
+body.nh-page .starter-price-footer p, body.nh-page .business-price-footer p, body.nh-page .premium-price-footer p {
+  margin: 0 0 14px; font-size: 12.5px; color: #a3aec4 !important; text-decoration: line-through;
+}
+body.nh-page table.table tr td .starter-boynow a, body.nh-page table.table tr td .business-boynow a, body.nh-page table.table tr td .premium-boynow a,
+body.nh-page .starter-price-footer a, body.nh-page .business-price-footer a, body.nh-page .premium-price-footer a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 130px; padding: 10px 22px; border: 0; border-radius: 999px;
+  background: #eef4ff; color: var(--nh-blue) !important; font-size: 13px; font-weight: 600; letter-spacing: .4px; box-shadow: none;
+}
+body.nh-page table.table tr td .starter-boynow a:hover, body.nh-page table.table tr td .premium-boynow a:hover,
+body.nh-page .starter-price-footer a:hover, body.nh-page .premium-price-footer a:hover { background: var(--nh-blue); color: #fff !important; }
+body.nh-page table.table tr td .business-boynow a, body.nh-page .business-price-footer a {
+  background: linear-gradient(135deg, #2f7bff, #1f6bff); color: #fff !important; box-shadow: 0 10px 22px rgba(47, 123, 255, .3);
+}
+body.nh-page table.table tr td .business-boynow a:hover, body.nh-page .business-price-footer a:hover { transform: translateY(-2px); background: linear-gradient(135deg, #2f7bff, #1f6bff); }
+
+body.nh-page .starter-boynow, body.nh-page .business-boynow, body.nh-page .premium-boynow,
+body.nh-page .starter-price, body.nh-page .business-price, body.nh-page .premium-price,
+body.nh-page .starter-price-footer, body.nh-page .business-price-footer, body.nh-page .premium-price-footer { background: none !important; }
+
+/* ---------- "all our plans include" ---------- */
+body.nh-page .include-section { background: linear-gradient(180deg, #eef4ff 0%, #f7faff 100%); padding: 84px 0; }
+body.nh-page .inslude-section-div { row-gap: 18px; }
+body.nh-page .inslude-section-text {
+  height: 100%; min-height: 150px; margin: 0 9px; padding: 26px 14px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid #e6edf8; border-radius: 18px; box-shadow: 0 8px 24px rgba(16, 42, 100, .05);
+  color: var(--nh-text); cursor: default; transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+body.nh-page .inslude-section-text:hover { background: #fff; color: var(--nh-text); transform: translateY(-4px); border-color: #cfe0ff; box-shadow: 0 18px 36px rgba(16, 42, 100, .1); }
+body.nh-page .inslude-section-text h4 { margin: 0; font-size: 14.5px; font-weight: 600; text-transform: none; color: var(--nh-ink); line-height: 1.4; }
+body.nh-page .inslude-section-text i {
+  display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 50%;
+  font-size: 24px; color: var(--nh-blue); background: linear-gradient(135deg, #eaf2ff, #f5f9ff); box-shadow: inset 0 0 0 1px #dce8ff;
+}
+
+/* ---------- generic bootstrap pieces used on many pages ---------- */
+body.nh-page .nh-page-main .form-control {
+  min-height: 46px; border-radius: 10px; border: 1px solid #dde6f3; background: #fff; color: var(--nh-ink); font-size: 14.5px; box-shadow: none;
+}
+body.nh-page .nh-page-main textarea.form-control { min-height: 120px; }
+body.nh-page .nh-page-main .form-control:focus { border-color: #6aa4ff; box-shadow: 0 0 0 3px rgba(47, 123, 255, .15); }
+body.nh-page .nh-page-main .btn-primary, body.nh-page .nh-page-main .btn-success {
+  border: 0; border-radius: 10px; background: linear-gradient(135deg, #2f7bff, #1f6bff); color: #fff; font-weight: 600;
+  box-shadow: 0 8px 20px rgba(47, 123, 255, .25);
+}
+body.nh-page .nh-page-main .btn-primary:hover, body.nh-page .nh-page-main .btn-success:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(47, 123, 255, .32); }
+body.nh-page .nh-page-main .alert { border-radius: 12px; border: 0; }
+body.nh-page .nh-page-main .card { border-radius: 18px; border: 1px solid #e6edf8; box-shadow: 0 8px 26px rgba(16, 42, 100, .06); overflow: hidden; }
+
+@media (max-width: 767px) {
+  body.nh-page .page-title-div { padding: 60px 16px 84px; }
+  body.nh-page .page-title-div { background-color: #0a1c55; }
+body.nh-page .page-title-div h1, body.nh-page .page-title-div .nh-banner-title { font-size: 28px; }
+  body.nh-page .hosting-price-package-div-title h2, body.nh-page .include-section h1,
+  body.nh-page .section-title h2, body.nh-page .section-title h1 { font-size: 24px; margin-bottom: 30px; }
+  body.nh-page .include-section { padding: 56px 0; }
+}
+
+/* =========================================================
+   Web design packages (.host-package-grid cards)
+   ========================================================= */
+body.nh-page .hosting-package-div { padding: 70px 0 40px; }
+body.nh-page .hosting-package-title { text-align: center; margin-bottom: 36px; }
+body.nh-page .hosting-package-title h1 { position: relative; font-size: 32px; font-weight: 700; color: var(--nh-ink); text-transform: none; padding-bottom: 16px; margin-bottom: 14px; }
+body.nh-page .hosting-package-title h1::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; border-radius: 3px; transform: translateX(-50%); background: linear-gradient(90deg, #2f7bff, #22c3ff); }
+body.nh-page .hosting-package-title p { color: #6b7a96; font-size: 15px; }
+body.nh-page .hosting-package .row > [class*="col-"] { padding: 14px !important; }
+body.nh-page .host-package-grid {
+  position: relative; height: 100%; background: #fff; border: 1px solid #e8eef8; border-radius: 20px; overflow: visible;
+  box-shadow: 0 6px 24px rgba(16, 42, 100, .05); transition: transform .25s, box-shadow .25s !important; padding-bottom: 10px;
+}
+body.nh-page .host-package-grid:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(16, 42, 100, .1); z-index: 2; }
+body.nh-page .host-package-grid.hightlight { border: 2px solid #2f7bff; box-shadow: 0 18px 44px rgba(47, 123, 255, .16); }
+body.nh-page .host-package-grid.hightlight img { top: -26px; }
+body.nh-page .hosting-packages-title h4 { margin: 0; padding: 26px 10px 8px; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; color: #7a88a8; }
+body.nh-page .host-package-grid.hightlight .hosting-packages-title h4 { color: var(--nh-blue); }
+body.nh-page .hosting-packages-price { background: none !important; color: var(--nh-ink); margin: 0 0 6px; padding: 4px 10px 22px; border-bottom: 1px dashed #e3e9f4; }
+body.nh-page .hosting-packages-price strong { font-size: 36px; font-weight: 700; color: var(--nh-ink); letter-spacing: -.5px; }
+body.nh-page .host-package-grid.hightlight .hosting-packages-price strong { color: var(--nh-blue); }
+body.nh-page .hosting-packages-price span, body.nh-page .hosting-packages-price p { color: #8a97b1; font-size: 13px; }
+body.nh-page .hosting-packages-price a.btn {
+  margin-top: 12px; padding: 10px 24px; border-radius: 999px; border: 0; font-size: 13px; font-weight: 600; letter-spacing: .4px;
+  background: #eef4ff; color: var(--nh-blue);
+}
+body.nh-page .hosting-packages-price a.btn:hover { background: var(--nh-blue); color: #fff; }
+body.nh-page .host-package-grid.hightlight .hosting-packages-price a.btn { background: linear-gradient(135deg, #2f7bff, #1f6bff); color: #fff; box-shadow: 0 10px 22px rgba(47, 123, 255, .3); }
+body.nh-page .host-package-grid ul li { border-bottom: 0; padding: 7px 14px; font-size: 13.5px; color: #66748f; }
+body.nh-page .host-package-grid ul li b, body.nh-page .host-package-grid ul li strong { color: var(--nh-ink); font-weight: 500; text-transform: none; }
+
+/* =========================================================
+   Why choose us (.why-choose)
+   ========================================================= */
+body.nh-page .why-choose { background: linear-gradient(180deg, #eef4ff, #f7faff); padding: 84px 0; }
+body.nh-page .why-choose-title { margin-bottom: 40px; }
+body.nh-page .why-choose-title h2, body.nh-page .why-choose-title h5 {
+  position: relative; display: inline-block; font-size: 32px; font-weight: 700; color: var(--nh-ink); text-transform: none; padding-bottom: 16px; margin: 0;
+}
+body.nh-page .why-choose-title h2::after, body.nh-page .why-choose-title h5::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; border-radius: 3px; transform: translateX(-50%); background: linear-gradient(90deg, #2f7bff, #22c3ff); }
+body.nh-page .why-choose .container > .row > [class*="col-"] { padding: 12px !important; }
+body.nh-page .why-choose .container > .row > [class*="col-"] > .row {
+  height: 100%; margin: 0; padding: 22px 18px; background: #fff; border: 1px solid #e6edf8; border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(16, 42, 100, .05); transition: transform .25s, box-shadow .25s;
+}
+body.nh-page .why-choose .container > .row > [class*="col-"] > .row:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(16, 42, 100, .1); }
+body.nh-page .why-choose i { width: 54px; height: 54px; line-height: 54px; margin: 0; font-size: 21px; color: var(--nh-blue); background: linear-gradient(135deg, #eaf2ff, #f5f9ff); box-shadow: inset 0 0 0 1px #dce8ff; }
+body.nh-page .why-choose h4 { font-size: 16px; font-weight: 600; color: var(--nh-ink); margin: 4px 0 6px; }
+body.nh-page .why-choose p { font-size: 13.5px; color: #6b7a96; margin: 0; line-height: 1.6; }
+
+/* =========================================================
+   "Domain, hosting, web design & SEO" strip (.domain-hosting-*)
+   ========================================================= */
+body.nh-page .domain-hosting-title { padding: 70px 0 30px; background: none; }
+body.nh-page .domain-hosting-title h2, body.nh-page .domain-hosting-title1 h1 {
+  font-size: 30px; font-weight: 700; color: var(--nh-ink); text-transform: none; line-height: 1.3; margin: 0 auto 10px; max-width: 900px; text-align: center;
+}
+body.nh-page .domain-hosting-towin {
+  padding: 40px 0; background:
+    radial-gradient(700px 300px at 85% 0%, rgba(34, 195, 255, .25), transparent 60%),
+    linear-gradient(135deg, #0a1c55, #0b3aa8);
+  border-radius: 0;
+}
+body.nh-page .domain-hosting-left h2 { font-family: inherit; font-size: 30px; font-weight: 700; line-height: 1.2; text-transform: none; margin-bottom: 26px; }
+body.nh-page .domain-hosting-left ul li { color: #dbe6ff; font-size: 15px; }
+body.nh-page .domain-hosting-left ul li i { color: #7cc4ff; margin-right: 8px; }
+body.nh-page .domain-hosting-left ul li span { color: #9fd0ff; font-weight: 600; }
+body.nh-page .domain-hosting-left a.btn { border-radius: 999px; padding: 10px 26px; background: #fff; color: var(--nh-blue); font-weight: 600; border: 0; }
+body.nh-page .domain-hosting-left i.fa.element-icon { color: #9fd0ff; }
+
+/* =========================================================
+   Long-form article text (web design, SEO, software pages, policies)
+   ========================================================= */
+body.nh-page .domain-hosting-div { padding: 70px 0 20px; }
+body.nh-page .webdesigntext, body.nh-page .term-of-service > .container, body.nh-page .page-details {
+  background: #fff; border: 1px solid #e6edf8; border-radius: 22px; padding: 40px 46px; box-shadow: 0 10px 30px rgba(16, 42, 100, .05);
+}
+body.nh-page .webdesigntext h3, body.nh-page .webdesigntext h4, body.nh-page .term-of-service h2, body.nh-page .term-of-service h3, body.nh-page .term-of-service h4 {
+  color: var(--nh-ink); font-weight: 600; margin: 26px 0 10px;
+}
+body.nh-page .webdesigntext h3 { font-size: 22px; } body.nh-page .webdesigntext h4 { font-size: 18px; }
+body.nh-page .webdesigntext > :first-child, body.nh-page .term-of-service > :first-child { margin-top: 0; }
+body.nh-page .webdesigntext p, body.nh-page .term-of-service p, body.nh-page .page-details p { color: #56647f; font-size: 15px; text-align: left; }
+body.nh-page .webdesigntext ul li, body.nh-page .term-of-service ul li { color: #56647f; padding: 3px 0; }
+
+/* =========================================================
+   SSL price list
+   ========================================================= */
+body.nh-page .ssl-divs { margin: 0; padding: 70px 0 80px; }
+body.nh-page .ssl-divs h2 { position: relative; font-size: 32px; font-weight: 700; color: var(--nh-ink); text-transform: none; padding-bottom: 16px; margin-bottom: 40px; }
+body.nh-page .ssl-divs h2::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; border-radius: 3px; transform: translateX(-50%); background: linear-gradient(90deg, #2f7bff, #22c3ff); }
+body.nh-page table.ssl-table {
+  max-width: 900px; margin: 0 auto; border-collapse: separate; border-spacing: 0; background: #fff; overflow: hidden;
+  border: 1px solid #e6edf8; border-radius: 20px; box-shadow: 0 18px 50px rgba(16, 42, 100, .08);
+}
+body.nh-page table.ssl-table tr { background: #fff !important; }
+body.nh-page table.ssl-table tr td {
+  background: transparent !important; border: 0; border-bottom: 1px solid #eef2f9; padding: 16px 22px !important; vertical-align: middle;
+  color: var(--nh-ink); font-size: 15px; font-weight: 500;
+}
+body.nh-page table.ssl-table tr:last-child td { border-bottom: 0; }
+body.nh-page table.ssl-table tr td:first-child::before { content: "\f023"; font-family: FontAwesome; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-right: 12px; border-radius: 50%; background: #eaf2ff; color: var(--nh-blue); font-size: 14px; }
+body.nh-page table.ssl-table tr td strong { color: var(--nh-blue); font-size: 18px; font-weight: 700; }
+body.nh-page table.ssl-table tr td a.btn {
+  display: inline-flex; justify-content: center; min-width: 120px; padding: 9px 22px !important; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .4px;
+  background: linear-gradient(135deg, #2f7bff, #1f6bff); color: #fff; box-shadow: 0 8px 18px rgba(47, 123, 255, .25);
+}
+body.nh-page table.ssl-table tr td a.btn:hover { color: #fff; transform: translateY(-2px); }
+body.nh-page table.ssl-table tr td:last-child { text-align: right; }
+
+/* =========================================================
+   Domain page, demo hosting, policies (.domain-divs)
+   ========================================================= */
+body.nh-page .domain-divs { padding: 70px 0 80px; min-height: 0; }
+body.nh-page .domain-btns { padding: 8px; }
+body.nh-page .domain-divs a.btn {
+  display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 14px 16px; white-space: normal;
+  background: #fff; border: 1px solid #e3eaf6; border-radius: 16px; color: var(--nh-ink); font-weight: 600; font-size: 14.5px;
+  box-shadow: 0 8px 22px rgba(16, 42, 100, .05);
+}
+body.nh-page .domain-divs a.btn:hover { background: var(--nh-blue); border-color: var(--nh-blue); color: #fff; transform: translateY(-3px); box-shadow: 0 14px 28px rgba(47, 123, 255, .28); }
+body.nh-page .domain-divs hr { border-top: 1px dashed #dfe7f3; margin: 40px 0; }
+body.nh-page .domain-divs img { border-radius: 18px; box-shadow: 0 14px 34px rgba(16, 42, 100, .1); }
+body.nh-page .domain-divs h1, body.nh-page .domain-divs h2, body.nh-page .domain-divs h3 { color: var(--nh-ink) !important; font-weight: 700 !important; }
+body.nh-page .domain-divs h1 { font-size: 26px !important; margin: 6px 0 12px; }
+body.nh-page .domain-divs p { color: #56647f; font-size: 15px; }
+
+/* =========================================================
+   Payment methods
+   ========================================================= */
+body.nh-page .payment-methods { padding: 70px 0 80px; }
+body.nh-page .payment-methods h1, body.nh-page .payment-methods h2 { color: var(--nh-ink); font-weight: 700; text-transform: none; }
+body.nh-page .payment-methods p { font-family: inherit; color: #56647f; font-size: 14px; line-height: 1.75; }
+/* shared: section title with the gradient underline */
+body.nh-page .about-choose-us > .container > h3, body.nh-page .about-whychoose h2, body.nh-page .our-team-div > .container > h2,
+body.nh-page .portfolio-divs > .container > h1 {
+  position: relative; display: block; text-align: center; font-size: 32px; font-weight: 700; color: var(--nh-ink); text-transform: none;
+  letter-spacing: -.5px; padding-bottom: 16px; margin: 0 0 44px;
+}
+body.nh-page .about-choose-us > .container > h3::after, body.nh-page .about-whychoose h2::after, body.nh-page .our-team-div > .container > h2::after,
+body.nh-page .portfolio-divs > .container > h1::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; border-radius: 3px; transform: translateX(-50%); background: linear-gradient(90deg, #2f7bff, #22c3ff);
+}
+
+/* =========================================================
+   About us
+   ========================================================= */
+body.nh-page .about-choose-us { background: none; padding: 70px 0 30px; }
+body.nh-page .about-choose-us .row > [class*="col-"] { padding: 12px !important; }
+body.nh-page .website-running {
+  height: 100%; margin: 0; padding: 26px; background: #fff; border: 1px solid #e6edf8; border-radius: 22px; box-shadow: 0 10px 30px rgba(16, 42, 100, .06);
+  transition: transform .25s, box-shadow .25s;
+}
+body.nh-page .website-running:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(16, 42, 100, .1); }
+body.nh-page .website-running img { border: 0; border-radius: 14px; }
+body.nh-page .website-running p { margin: 18px 0 0; font-size: 15.5px; font-weight: 600; color: var(--nh-ink); }
+body.nh-page .about-whychoose { margin: 0; padding: 50px 0 70px; }
+body.nh-page .about-whychoose .row > [class*="col-"] { padding: 10px !important; }
+body.nh-page .chooseimg {
+  height: 100%; margin: 0; padding: 20px 12px; background: #fff; border: 1px solid #e6edf8; border-radius: 20px; cursor: default;
+  box-shadow: 0 8px 24px rgba(16, 42, 100, .05); transition: transform .25s, box-shadow .25s;
+}
+body.nh-page .chooseimg:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(16, 42, 100, .1); }
+body.nh-page .chooseimg img { max-width: 92px; margin: 0 auto 10px; display: block; padding: 0; }
+body.nh-page .chooseimg img:hover { transform: none; }
+body.nh-page .chooseimg p { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--nh-ink); }
+body.nh-page .our-team-div { background: linear-gradient(180deg, #eef4ff, #f7faff); padding: 80px 0; }
+body.nh-page .teams-part {
+  margin: 12px 4px; padding: 22px 20px; background: #fff; border: 1px solid #e6edf8; border-radius: 22px; cursor: default;
+  box-shadow: 0 10px 28px rgba(16, 42, 100, .06); transition: transform .25s, box-shadow .25s;
+}
+body.nh-page .teams-part:hover { background: #fff; transform: translateY(-4px); box-shadow: 0 20px 40px rgba(16, 42, 100, .1); }
+body.nh-page .teams-part img { border: 0; border-radius: 50%; box-shadow: 0 0 0 4px #fff, 0 0 0 6px #dce8ff, 0 10px 24px rgba(16, 42, 100, .15); }
+body.nh-page .team-profile h2 { font-size: 17px; font-weight: 600; color: var(--nh-ink); margin: 0 0 2px; }
+body.nh-page .team-profile h6 { color: var(--nh-blue) !important; font-weight: 500; font-size: 13.5px !important; padding: 2px 0 8px; }
+body.nh-page .team-profile p { color: #66748f; font-size: 14px; line-height: 1.65; }
+
+/* =========================================================
+   Contact us
+   ========================================================= */
+body.nh-page .contact-divs { padding: 70px 0 80px; }
+body.nh-page .form-divs { background: #fff; border: 1px solid #e6edf8; border-radius: 22px; padding: 34px 32px; box-shadow: 0 14px 40px rgba(16, 42, 100, .07); }
+body.nh-page .form-divs h2 { font-size: 21px; font-weight: 700; color: var(--nh-ink); line-height: 1.4; }
+body.nh-page .form-divs p { color: #6b7a96; line-height: 1.7; }
+body.nh-page .form-divs button.contactbtn {
+  border: 0; border-radius: 999px; padding: 12px 34px; background: linear-gradient(135deg, #2f7bff, #1f6bff); color: #fff; font-weight: 600;
+  letter-spacing: .5px; box-shadow: 0 10px 22px rgba(47, 123, 255, .3);
+}
+body.nh-page .form-divs button.contactbtn:hover { background: linear-gradient(135deg, #2f7bff, #1f6bff); transform: translateY(-2px); }
+body.nh-page .office-address {
+  position: relative; overflow: hidden; height: 100%; padding: 32px 28px; border-radius: 22px; color: #cfdcf7;
+  background: radial-gradient(500px 240px at 100% 0%, rgba(34, 195, 255, .25), transparent 60%), linear-gradient(160deg, #0a1c55, #0b3aa8);
+  box-shadow: 0 18px 44px rgba(10, 28, 85, .25);
+}
+body.nh-page .office-address h3 { color: #fff; font-size: 20px; font-weight: 700; text-transform: none; margin: 10px 0 12px; }
+body.nh-page .office-address p { color: #cfdcf7; font-size: 14px; line-height: 1.8; }
+body.nh-page .office-address p:first-child span { color: #9fb8e8; }
+body.nh-page .office-address a { color: #9fd0ff; }
+body.nh-page .contact-divs iframe { border-radius: 22px; box-shadow: 0 14px 40px rgba(16, 42, 100, .1); }
+
+/* ---------- Contact page (new design) ---------- */
+body.nh-page .nc { padding: 0 0 90px; background: linear-gradient(180deg, #f7faff 0%, #fff 60%); }
+.nc .container { position: relative; }
+.nc-quick { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: -46px; margin-bottom: 34px; }
+.nc-q {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid #e6edf8;
+  box-shadow: 0 16px 40px rgba(16, 42, 100, .09); color: var(--nh-ink); text-decoration: none !important;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, border-color .3s;
+}
+.nc-q:hover { transform: translateY(-5px); border-color: #cfe0ff; box-shadow: 0 22px 48px rgba(16, 42, 100, .14); }
+.nc-q small { display: block; color: var(--nh-muted); font-size: 12px; font-weight: 500; letter-spacing: .3px; text-transform: uppercase; }
+.nc-q strong { display: block; color: var(--nh-ink); font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nc-q > span:last-child { min-width: 0; }
+.nc-q-ic { flex: 0 0 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; font-size: 20px; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.nc-q:hover .nc-q-ic { transform: rotate(-8deg) scale(1.08); }
+.nc-q-ic.is-blue { background: #eaf1ff; color: #1f6bff; }
+.nc-q-ic.is-green { background: #e6f9ef; color: #16a34a; }
+.nc-q-ic.is-orange { background: #fff3e6; color: #f97316; }
+.nc-q-ic.is-purple { background: #f3ecff; color: #7c3aed; }
+
+.nc-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 26px; align-items: stretch; }
+.nc-card { border-radius: 24px; }
+.nc-form-card { padding: 38px 38px 34px; background: #fff; border: 1px solid #e6edf8; box-shadow: 0 18px 50px rgba(16, 42, 100, .08); }
+.nc-kicker {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; background: #eef4ff; color: var(--nh-blue);
+  font-size: 12.5px; font-weight: 600; letter-spacing: .3px;
+}
+.nc-form-card h2 { margin: 14px 0 8px; font-size: 28px; font-weight: 700; color: var(--nh-ink); letter-spacing: -.3px; }
+.nc-lead { margin: 0 0 26px; color: #6b7a96; font-size: 15px; line-height: 1.7; }
+.nc-alert {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 13px 16px; border-radius: 14px;
+  background: #ecfdf3; border: 1px solid #b7ebcd; color: #166534; font-size: 14.5px;
+}
+.nc-alert i { font-size: 18px; } .nc-alert span { flex: 1; }
+.nc-alert button { border: 0; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; opacity: .6; }
+
+.nc-form { display: grid; gap: 16px; }
+.nc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.nc-field { display: block; margin: 0; font-weight: 400; }
+.nc-label { display: block; margin-bottom: 7px; color: #34425f; font-size: 13.5px; font-weight: 600; }
+.nc-input { position: relative; display: block; }
+.nc-input > i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #9aa8c4; font-size: 15px; pointer-events: none; transition: color .25s; }
+.nc-input.is-area > i { top: 17px; transform: none; }
+.nc-input input, .nc-input textarea {
+  display: block; width: 100%; height: 50px; padding: 0 16px 0 44px; border: 1.5px solid #e1e8f4; border-radius: 14px; background: #f8faff;
+  color: var(--nh-ink); font: inherit; font-size: 14.5px; outline: none; box-shadow: none;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+}
+.nc-input textarea { height: auto; min-height: 140px; padding-top: 13px; padding-bottom: 13px; resize: vertical; line-height: 1.6; }
+.nc-input input::placeholder, .nc-input textarea::placeholder { color: #a7b2c8; }
+.nc-input input:hover, .nc-input textarea:hover { border-color: #cfdaee; }
+.nc-input input:focus, .nc-input textarea:focus { border-color: #2f7bff; background: #fff; box-shadow: 0 0 0 4px rgba(47, 123, 255, .12); }
+.nc-input:focus-within > i { color: #2f7bff; }
+.nc-err { display: block; margin-top: 6px; color: #e11d48; font-size: 12.5px; }
+
+.nc-submit-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+.nc-submit {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 30px; border: 0; border-radius: 14px;
+  background: linear-gradient(135deg, #2f7bff, #1f5fff 60%, #22a8ff); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 14px 30px rgba(31, 95, 255, .32); transition: transform .25s, box-shadow .25s;
+}
+.nc-submit::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .4), rgba(255, 255, 255, 0)); transition: left .6s;
+}
+.nc-submit:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(31, 95, 255, .4); }
+.nc-submit:hover::after { left: 130%; }
+.nc-submit:hover i { transform: translate(3px, -3px); }
+.nc-submit i { transition: transform .3s; }
+.nc-submit:focus-visible { outline: 3px solid rgba(47, 123, 255, .35); outline-offset: 3px; }
+.nc-safe { color: #8391ad; font-size: 13px; } .nc-safe i { margin-right: 4px; color: #16a34a; }
+
+.nc-info {
+  position: relative; overflow: hidden; padding: 36px 32px; color: #cfdcf7;
+  background: radial-gradient(420px 260px at 110% -10%, rgba(34, 195, 255, .32), transparent 60%),
+              radial-gradient(360px 260px at -20% 110%, rgba(124, 58, 237, .28), transparent 60%),
+              linear-gradient(160deg, #0a1c55, #0b3aa8);
+  box-shadow: 0 22px 54px rgba(10, 28, 85, .28);
+}
+.nc-info::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(255, 255, 255, .12) 1px, transparent 1px); background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+.nc-info > * { position: relative; }
+.nc-live { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); color: #fff; font-size: 12.5px; font-weight: 600; }
+.nc-live i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, .7); animation: ncPulse 1.8s infinite; }
+@keyframes ncPulse { 70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+.nc-info h3 { margin: 16px 0 6px; color: #fff; font-size: 24px; font-weight: 700; text-transform: none; }
+.nc-info-sub { margin: 0 0 22px; color: #a9bde6; font-size: 14px; line-height: 1.65; }
+.nc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.nc-list li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .09); font-size: 14.5px; line-height: 1.6; color: #e6edff; }
+.nc-list li:first-child { border-top: 0; }
+.nc-list small { display: block; color: #8fa8dc; font-size: 11.5px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+.nc-list a { color: #fff; text-decoration: none; transition: color .2s; }
+.nc-list a:hover { color: #7cc4ff; }
+.nc-li-ic { flex: 0 0 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: rgba(255, 255, 255, .1); color: #7cc4ff; font-size: 16px; }
+.nc-social { display: flex; gap: 10px; margin-top: 22px; }
+.nc-social a {
+  width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 17px;
+  border: 1px solid rgba(255, 255, 255, .14); text-decoration: none; transition: background .25s, transform .25s, color .25s;
+}
+.nc-social a:hover { background: #fff; color: #0b3aa8; transform: translateY(-3px); }
+
+.nc-map { position: relative; margin-top: 30px; border-radius: 24px; overflow: hidden; border: 1px solid #e6edf8; box-shadow: 0 18px 50px rgba(16, 42, 100, .1); }
+.nc-map iframe { display: block; filter: saturate(.85); }
+.nc-map-card {
+  position: absolute; left: 22px; bottom: 22px; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 44px); padding: 14px 16px; border-radius: 18px;
+  background: rgba(255, 255, 255, .96); box-shadow: 0 14px 36px rgba(16, 42, 100, .2); backdrop-filter: blur(6px);
+}
+.nc-map-card .nc-li-ic { background: #eaf1ff; color: #1f6bff; }
+.nc-map-card strong { display: block; color: var(--nh-ink); font-size: 15px; }
+.nc-map-card small { display: block; color: var(--nh-muted); font-size: 12.5px; }
+.nc-dir {
+  margin-left: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 11px; background: #1f6bff; color: #fff !important;
+  font-size: 13px; font-weight: 600; text-decoration: none !important; white-space: nowrap; transition: background .2s, transform .2s;
+}
+.nc-dir:hover { background: #0b4fe0; transform: translateY(-2px); }
+
+@media (max-width: 991px) {
+  .nc-quick { grid-template-columns: repeat(2, 1fr); }
+  .nc-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 575px) {
+  .nc-quick { grid-template-columns: 1fr; gap: 12px; margin-top: -30px; }
+  .nc-row { grid-template-columns: 1fr; }
+  .nc-form-card { padding: 26px 20px; }
+  .nc-form-card h2 { font-size: 23px; }
+  .nc-info { padding: 28px 22px; }
+  .nc-submit { width: 100%; justify-content: center; }
+  .nc-map iframe { height: 340px; }
+  .nc-map-card { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  .nc-map-card small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nc-live i { animation: none; } .nc-q, .nc-submit, .nc-q-ic { transition: none; } }
+
+/* =========================================================
+   Portfolio
+   ========================================================= */
+body.nh-page .portfolio-divs { padding: 70px 0 80px; }
+body.nh-page .portfolio-lists { text-align: center; margin-bottom: 30px; }
+body.nh-page .filter-button {
+  margin: 4px; padding: 8px 18px; font-size: 13.5px; font-weight: 500; border-radius: 999px; border: 1px solid #dfe7f3;
+  background: #fff; color: var(--nh-text); box-shadow: 0 4px 12px rgba(16, 42, 100, .04);
+}
+body.nh-page .filter-button:hover, body.nh-page .filter-button.is-active { font-size: 13.5px; background: var(--nh-blue); border-color: var(--nh-blue); color: #fff; border-radius: 999px; }
+body.nh-page .gallery_product > div {
+  border: 1px solid #e6edf8 !important; padding: 0 !important; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 8px 24px rgba(16, 42, 100, .06); transition: transform .25s, box-shadow .25s;
+}
+body.nh-page .gallery_product > div:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(16, 42, 100, .12); }
+body.nh-page .gallery_product img { display: block; transition: transform .5s; }
+body.nh-page .gallery_product > div:hover img { transform: scale(1.04); }
+body.nh-page .gallery_product_text { position: relative; background: #fff; padding: 12px 14px; border-top: 1px solid #eef2f9; }
+body.nh-page .gallery_product_text a { color: var(--nh-ink); font-weight: 600; font-size: 14px; }
+body.nh-page .gallery_product > div:hover .gallery_product_text a { color: var(--nh-blue); }body.nh-page .term-of-service { padding: 70px 0 80px !important; background: none; text-align: left !important; }
+body.nh-page .term-of-service > .container { max-width: 1100px; }
+body.nh-page .term-of-service > .container > h2:first-child { font-size: 26px; font-weight: 700; color: var(--nh-ink); margin-bottom: 18px; }
+body.nh-page .term-of-service a { color: var(--nh-blue); }
+
+/* =========================================================
+   Coupons
+   ========================================================= */
+body.nh-page .portfolio-divs[style] { padding: 70px 0 80px !important; }
+body.nh-page .portfolio-divs .container > .container[style] { background: none !important; padding: 0 !important; }
+body.nh-page .portfolio-divs .container > .container > h4 { font-size: 26px; font-weight: 700; color: var(--nh-ink); margin-bottom: 26px; }
+body.nh-page .portfolio-divs .container > .container > h4 i { color: var(--nh-blue); margin-right: 6px; }
+body.nh-page .couponBiox {
+  position: relative; margin: 12px 0; padding: 26px 24px 24px; text-align: center; background: #fff; border: 1px solid #e6edf8; border-radius: 22px;
+  box-shadow: 0 12px 34px rgba(16, 42, 100, .07); transition: transform .25s, box-shadow .25s; overflow: hidden;
+}
+body.nh-page .couponBiox::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #2f7bff, #22c3ff); }
+body.nh-page .couponBiox:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(16, 42, 100, .12); }
+body.nh-page .couponBiox h3 {
+  display: inline-block; margin: 0 0 10px; padding: 6px 18px; border-radius: 999px; font-size: 20px; font-weight: 700;
+  background: linear-gradient(135deg, #2f7bff, #22a8ff) !important; color: #fff !important; width: auto !important; box-shadow: 0 8px 18px rgba(47, 123, 255, .28);
+}
+body.nh-page .couponBiox h6 { font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #7a88a8; margin: 4px 0 16px; }
+body.nh-page .couponBiox .input-group { border: 2px dashed #b9d2ff; border-radius: 12px; overflow: hidden; background: #f5f9ff; }
+body.nh-page .couponBiox .input-group .form-control { border: 0; background: transparent; min-height: 46px; font-weight: 700; letter-spacing: 2px; color: var(--nh-ink); text-align: center; }
+body.nh-page .couponBiox .input-group-text { border: 0; border-radius: 0; background: var(--nh-blue); color: #fff; padding: 0 16px; cursor: pointer; }
+
+/* =========================================================
+   Customer reviews
+   ========================================================= */
+body.nh-page .review-divs { padding: 70px 0 80px; }
+body.nh-page .review-divs > .container > h1 {
+  position: relative; text-align: center; font-size: 32px; font-weight: 700; color: var(--nh-ink); text-transform: none; padding-bottom: 16px; margin: 0 0 44px;
+}
+body.nh-page .review-divs > .container > h1::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; border-radius: 3px; transform: translateX(-50%); background: linear-gradient(90deg, #2f7bff, #22c3ff); }
+body.nh-page .review-divs > .container > .row > [class*="col-"] { padding: 12px !important; }
+body.nh-page .review-sidebar, body.nh-page .review-post-div, body.nh-page .write-review {
+  background: #fff; border: 1px solid #e6edf8; border-radius: 22px; padding: 26px 28px; box-shadow: 0 10px 30px rgba(16, 42, 100, .06);
+}
+body.nh-page .review-sidebar { position: sticky; top: 110px; }
+body.nh-page .review-rating h3 { font-size: 18px; font-weight: 700; color: var(--nh-ink); }
+body.nh-page .review-divs .fa-star.checked { color: #ffb400; }
+body.nh-page .bar-container { border-radius: 999px; overflow: hidden; background: #eef2f9 !important; }
+body.nh-page .bar-container > div { border-radius: 999px; background: linear-gradient(90deg, #ffb400, #ffd24d) !important; height: 10px !important; }
+body.nh-page .review-chart .side, body.nh-page .review-chart .middle { margin-top: 12px; font-size: 13px; color: #66748f; }
+body.nh-page .review-chart .middle { padding-top: 4px; }
+body.nh-page .review-post, body.nh-page .review { padding: 20px 0; border-bottom: 1px solid #eef2f9; text-align: left !important; }
+body.nh-page .review-post h2, body.nh-page .review h2 { color: var(--nh-ink); font-size: 18px !important; font-weight: 600 !important; }
+body.nh-page .review p { color: #56647f; }
+body.nh-page .write-review { margin-top: 26px; }
+body.nh-page .write-review h2 { font-size: 22px; font-weight: 700; color: var(--nh-ink); margin-bottom: 16px; }
+body.nh-page .write-review .col-form-label { color: var(--nh-ink); font-weight: 500; font-size: 14px; }
+body.nh-page .write-review .btn, body.nh-page .write-review button[type="submit"] {
+  border: 0; border-radius: 999px; padding: 11px 32px; background: linear-gradient(135deg, #2f7bff, #1f6bff); color: #fff; font-weight: 600; box-shadow: 0 10px 22px rgba(47, 123, 255, .3);
+}
+body.nh-page .review-divs .pagination .page-link { border-radius: 10px; margin: 0 3px; border-color: #e3eaf6; color: var(--nh-ink); }
+body.nh-page .review-divs .pagination .active .page-link { background: var(--nh-blue); border-color: var(--nh-blue); color: #fff; }
+
+/* =========================================================
+   Blog (single post, category, search) + sidebar
+   ========================================================= */
+body.nh-page .blog-divs { padding: 70px 0 80px; }
+body.nh-page .blog-divs > .container > h1 { position: relative; text-align: center; font-size: 32px; font-weight: 700; color: var(--nh-ink); text-transform: none; padding-bottom: 16px; margin: 0 0 40px; }
+body.nh-page .blog-divs > .container > h1::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; border-radius: 3px; transform: translateX(-50%); background: linear-gradient(90deg, #2f7bff, #22c3ff); }
+body.nh-page .blog-divs > .container > .row > [class*="col-"] { padding: 12px !important; }
+body.nh-page .blog-post-div, body.nh-page .blog-sidebar > div {
+  background: #fff; border: 1px solid #e6edf8; border-radius: 22px; padding: 28px 30px; box-shadow: 0 10px 30px rgba(16, 42, 100, .06); margin-bottom: 22px;
+}
+body.nh-page .blog-post { padding: 20px 0; border-bottom: 1px solid #eef2f9; }
+body.nh-page .blog-post:last-child { border-bottom: 0; }
+body.nh-page .blog-post-div h2 { font-size: 22px; font-weight: 700; color: var(--nh-ink); line-height: 1.35; }
+body.nh-page .blog-post-div img { border-radius: 16px; }
+body.nh-page .blog-post-div p, body.nh-page .postexcerttext { color: #56647f; font-size: 15px; }
+body.nh-page .blog-post a.btn { border-radius: 999px; padding: 9px 22px; background: #eef4ff; color: var(--nh-blue); font-weight: 600; font-size: 13px; }
+body.nh-page .blog-post a.btn:hover { background: var(--nh-blue); color: #fff; }
+body.nh-page .blog-sidebar h3, body.nh-page .blog-sidebar h4, body.nh-page .blog-sidebar h5 { font-size: 17px; font-weight: 700; color: var(--nh-ink); }
+body.nh-page .blog-sidebar ul { padding: 0; margin: 0; list-style: none; }
+body.nh-page .blog-sidebar ul li { padding: 7px 0; border-bottom: 1px solid #f0f3f9; font-size: 14px; }
+body.nh-page .blog-sidebar ul li:last-child { border-bottom: 0; }
+body.nh-page .blog-sidebar ul li a { color: var(--nh-text); }
+body.nh-page .blog-sidebar ul li a:hover { color: var(--nh-blue); }
+body.nh-page .blog-sidebar ul li i { color: var(--nh-blue); margin-right: 4px; }
+body.nh-page .blog-sidebar .input-group .form-control { border-radius: 10px 0 0 10px !important; }
+body.nh-page .blog-sidebar .input-group .btn { border-radius: 0 10px 10px 0 !important; background: var(--nh-blue) !important; border-color: var(--nh-blue) !important; box-shadow: none; }
+
+/* =========================================================
+   Team member profile (/our-team/{slug})
+   ========================================================= */
+body.nh-page .our-teams-image img { width: 100%; border-radius: 24px; box-shadow: 0 18px 44px rgba(16, 42, 100, .15); }
+body.nh-page .our-teams-details { background: #fff; border: 1px solid #e6edf8; border-radius: 22px; padding: 30px 32px; box-shadow: 0 10px 30px rgba(16, 42, 100, .06); }
+body.nh-page .our-teams-details h2 { font-size: 26px; font-weight: 700; color: var(--nh-ink); margin-bottom: 4px; }
+body.nh-page .our-teams-details h6 { color: var(--nh-blue); font-weight: 500; font-size: 14.5px; margin-bottom: 14px; }
+body.nh-page .our-teams-details p { color: #56647f; }
+/* =========================================================
+   Software solution (/software-solution)
+   ========================================================= */
+body.nh-page .softwareSolutionPage { background: transparent; padding: 70px 0 80px; }
+body.nh-page .softHeadSection {
+  position: relative; overflow: hidden; border-radius: 24px; padding: 38px 42px; margin-bottom: 40px; box-shadow: 0 20px 50px rgba(11, 60, 180, .22);
+  background: radial-gradient(500px 220px at 100% 0%, rgba(34, 195, 255, .35), transparent 60%), linear-gradient(120deg, #0a1c55 0%, #0b3cb4 60%, #2f7bff 100%);
+}
+body.nh-page .softHeadSection h2 { color: #fff !important; font-size: 28px; font-weight: 700; letter-spacing: -.2px; margin-bottom: 14px; }
+body.nh-page .softHeadSection p { color: rgba(255, 255, 255, .86); font-size: 16px; line-height: 1.8; }
+body.nh-page .typeSoft .row > [class*="col-"] { margin-bottom: 24px; }
+body.nh-page a.gridType {
+  position: relative; height: 100%; margin: 0; padding: 34px 22px 30px; background: #fff; border: 1px solid #e6edf8; border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(16, 42, 100, .06); display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+body.nh-page a.gridType::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--nh-blue), #22c3ff); transform: scaleX(0); transition: transform .3s; }
+body.nh-page a.gridType img { width: 76px; height: 76px; object-fit: contain; padding: 14px; border-radius: 50%; background: #eef4ff; transition: transform .3s; }
+body.nh-page a.gridType h4 { font-size: 17px; font-weight: 600; color: var(--nh-ink); margin: 16px 0 0; }
+body.nh-page a.gridType:hover { background: #fff; transform: translateY(-6px); border-color: #cfe0ff; box-shadow: 0 22px 44px rgba(16, 42, 100, .13); }
+body.nh-page a.gridType:hover::after { transform: scaleX(1); }
+body.nh-page a.gridType:hover img { transform: scale(1.08); }
+body.nh-page a.gridType:hover h4 { color: var(--nh-blue); }
+
+/* =========================================================
+   Privacy / refund policy text blocks
+   ========================================================= */
+body.nh-page .domain-divs .col-md-12 > div:not([class]):has(> p > strong) {
+  background: #fff; border: 1px solid #e6edf8; border-radius: 22px; padding: 34px 38px; box-shadow: 0 10px 30px rgba(16, 42, 100, .06);
+}
+body.nh-page .domain-divs .col-md-12 > div:not([class]) > p:has(> strong) { margin: 0 0 6px; padding-top: 18px; border-top: 1px dashed #e3eaf5; }
+body.nh-page .domain-divs .col-md-12 > div:not([class]) > p:has(> strong):first-child { padding-top: 0; border-top: 0; }
+body.nh-page .domain-divs .col-md-12 > div:not([class]) > p strong { color: var(--nh-ink); font-size: 18px; font-weight: 700; }
+body.nh-page .domain-divs .col-md-12 > div:not([class]) > p:not(:has(> strong)) { margin-bottom: 6px; }
+
+/* =========================================================
+   404 page
+   ========================================================= */
+body.nh-page .nh-404 { padding: 90px 20px 100px; display: flex; justify-content: center; }
+body.nh-page .nh-404-card {
+  width: 100%; max-width: 560px; text-align: center; background: #fff; border: 1px solid #e6edf8; border-radius: 28px; padding: 46px 36px 44px;
+  box-shadow: 0 24px 60px rgba(16, 42, 100, .1);
+}
+body.nh-page .nh-404-card img { max-width: 220px; height: auto; }
+body.nh-page .nh-404-code {
+  font-size: 110px; line-height: 1; font-weight: 800; letter-spacing: -4px; margin: 22px 0 6px;
+  background: linear-gradient(120deg, #0a1c55, var(--nh-blue) 55%, #22c3ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body.nh-page .nh-404-card h3 { font-size: 20px; font-weight: 600; color: var(--nh-ink); margin: 0 0 26px; }
+body.nh-page .nh-404-card .btn { border-radius: 999px; padding: 12px 30px; font-weight: 600; background: var(--nh-blue) !important; border-color: var(--nh-blue) !important; color: #fff; box-shadow: 0 12px 26px rgba(47, 123, 255, .3); }
+body.nh-page .nh-404-card .btn:hover { transform: translateY(-2px); }
+@media (max-width: 767px) {
+  body.nh-page .softHeadSection { padding: 28px 24px; }
+  body.nh-page .softHeadSection h2 { font-size: 22px; }
+  body.nh-page .domain-divs .col-md-12 > div:not([class]):has(> p > strong) { padding: 26px 22px; }
+  body.nh-page .nh-404-code { font-size: 84px; }
+}
+/* =========================================================
+   Mobile: compact comparison table + plan-include tiles
+   ========================================================= */
+@media (max-width: 767px) {
+  body.nh-page .hosting-price-package { margin: 0 calc(var(--nh-gutter) * -1); padding: 18px var(--nh-gutter) 12px; scroll-snap-type: x proximity; }
+  body.nh-page .hosting-price-package table.table { min-width: 520px; border-radius: 18px; }
+  body.nh-page .hosting-price-package table.table tr td { font-size: 12px; }
+  body.nh-page .hosting-price-package table.table tr td span { padding: 10px 6px; }
+  body.nh-page .hosting-price-package table.table tr td:first-child span { padding-left: 14px; }
+  body.nh-page .hosting-price-package table.table tr td span i.fa.fa-check { width: 18px; height: 18px; line-height: 18px; font-size: 9px; }
+  body.nh-page table.table tr td .fetured-text { padding: 14px; }
+  body.nh-page table.table tr td .fetured-text h4 { font-size: 16px; }
+  body.nh-page .starter-price, body.nh-page .business-price, body.nh-page .premium-price { padding: 24px 4px 4px; }
+  body.nh-page .starter-price p, body.nh-page .business-price p, body.nh-page .premium-price p { font-size: 10.5px; letter-spacing: .6px; }
+  body.nh-page .starter-price h2, body.nh-page .business-price h2, body.nh-page .premium-price h2,
+  body.nh-page .starter-price-footer h2, body.nh-page .business-price-footer h2, body.nh-page .premium-price-footer h2 { font-size: 22px; }
+  body.nh-page .starter-price h2 span, body.nh-page .business-price h2 span, body.nh-page .premium-price h2 span,
+  body.nh-page .starter-price-footer h2 span, body.nh-page .business-price-footer h2 span, body.nh-page .premium-price-footer h2 span { font-size: 11px; }
+  body.nh-page table.table tr td .starter-boynow a, body.nh-page table.table tr td .business-boynow a, body.nh-page table.table tr td .premium-boynow a,
+  body.nh-page .starter-price-footer a, body.nh-page .business-price-footer a, body.nh-page .premium-price-footer a { min-width: 0; padding: 8px 14px; font-size: 11.5px; }
+  body.nh-page .hosting-price-package table.table tr td span.best-value { font-size: 10px; padding: 4px 10px; top: -12px; }
+
+  body.nh-page .inslude-section-div { margin: 0 -6px; }
+  body.nh-page .inslude-section-div > .colm5 { width: 33.333%; padding: 0 6px; }
+  body.nh-page .inslude-section-text { height: auto; min-height: 120px; margin: 0; padding: 16px 8px; }
+  body.nh-page .inslude-section-text h4 { font-size: 13px; }
+}
+@media (max-width: 400px) {
+  body.nh-page .inslude-section-div > .colm5 { width: 50%; }
+}
+/* mobile: fit tables to the screen instead of side-scrolling */
+@media (max-width: 767px) {
+  body.nh-page .hosting-price-package { margin: 0; padding: 18px 0 12px; overflow-x: visible; }
+  body.nh-page .hosting-price-package table.table { min-width: 0; width: 100%; table-layout: fixed; }
+  body.nh-page .hosting-price-package table.table tr td:first-child { width: 31% !important; }
+  body.nh-page .hosting-price-package table.table tr td { font-size: 11px; word-break: break-word; }
+  body.nh-page .hosting-price-package table.table tr td span { padding: 9px 3px; }
+  body.nh-page .hosting-price-package table.table tr td:first-child span { padding-left: 10px; }
+  body.nh-page table.table tr td .fetured-text { padding: 12px 10px; }
+  body.nh-page table.table tr td .fetured-text p { font-size: 10.5px; }
+  body.nh-page table.table tr td .fetured-text h4 { font-size: 14px; }
+  body.nh-page .starter-price h2, body.nh-page .business-price h2, body.nh-page .premium-price h2,
+  body.nh-page .starter-price-footer h2, body.nh-page .business-price-footer h2, body.nh-page .premium-price-footer h2 { font-size: 16px; letter-spacing: -.3px; }
+  body.nh-page .starter-price h2 span, body.nh-page .business-price h2 span, body.nh-page .premium-price h2 span,
+  body.nh-page .starter-price-footer h2 span, body.nh-page .business-price-footer h2 span, body.nh-page .premium-price-footer h2 span { font-size: 9px; }
+  body.nh-page .starter-price p, body.nh-page .business-price p, body.nh-page .premium-price p { font-size: 9px; letter-spacing: .3px; }
+  body.nh-page table.table tr td .starter-boynow p, body.nh-page table.table tr td .business-boynow p, body.nh-page table.table tr td .premium-boynow p,
+  body.nh-page .starter-price-footer p, body.nh-page .business-price-footer p, body.nh-page .premium-price-footer p { font-size: 10px; margin-bottom: 8px; }
+  body.nh-page table.table tr td .starter-boynow, body.nh-page table.table tr td .business-boynow, body.nh-page table.table tr td .premium-boynow,
+  body.nh-page .starter-price-footer, body.nh-page .business-price-footer, body.nh-page .premium-price-footer { padding: 4px 3px 18px; }
+  body.nh-page table.table tr td .starter-boynow a, body.nh-page table.table tr td .business-boynow a, body.nh-page table.table tr td .premium-boynow a,
+  body.nh-page .starter-price-footer a, body.nh-page .business-price-footer a, body.nh-page .premium-price-footer a { padding: 7px 8px; font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+  body.nh-page .hosting-price-package table.table tr td span.best-value { font-size: 8.5px; padding: 3px 7px; letter-spacing: .2px; }
+
+  body.nh-page table.ssl-table { table-layout: fixed; width: 100%; }
+  body.nh-page table.ssl-table tr td { padding: 14px 8px !important; font-size: 13.5px; }
+  body.nh-page table.ssl-table tr td:first-child { width: 48% !important; padding-left: 14px !important; }
+  body.nh-page table.ssl-table tr td:nth-child(2) { width: 24% !important; }
+  body.nh-page table.ssl-table tr td:last-child { width: 28% !important; }
+  body.nh-page table.ssl-table tr td:first-child::before { display: flex; width: 28px; height: 28px; margin: 0 0 6px; font-size: 12px; }
+  body.nh-page table.ssl-table tr td strong { font-size: 15px; }
+  body.nh-page table.ssl-table tr td a.btn { min-width: 0; width: 100%; padding: 8px 6px; font-size: 11.5px; }
+}

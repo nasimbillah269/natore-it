@@ -1,0 +1,124 @@
+[16-Mar-2026 04:13:28 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[16-Mar-2026 04:13:28 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[16-Mar-2026 04:13:29 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[16-Mar-2026 04:13:30 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[16-Mar-2026 05:04:19 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[16-Mar-2026 05:04:19 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[16-Mar-2026 05:04:21 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[16-Mar-2026 05:04:21 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[17-Mar-2026 04:41:03 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[17-Mar-2026 04:41:03 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[17-Mar-2026 05:28:35 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[17-Mar-2026 05:28:35 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[17-Mar-2026 05:28:37 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[17-Mar-2026 05:28:37 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[17-Mar-2026 05:59:35 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[17-Mar-2026 05:59:35 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[20-Mar-2026 01:39:39 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[20-Mar-2026 02:12:29 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[20-Mar-2026 02:12:30 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[20-Mar-2026 02:29:22 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[20-Mar-2026 02:29:22 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[20-Mar-2026 02:36:21 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[20-Mar-2026 02:36:21 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[20-Mar-2026 08:47:09 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[20-Mar-2026 08:47:09 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[23-Oct-2026 05:21:46 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[23-Oct-2026 05:29:22 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[23-Oct-2026 05:55:22 UTC] PHP Fatal error:  Uncaught Error: Class 'Auth' not found in /home/nit2bd/public_html/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/web.php on line 5
+[23-Oct-2026 05:57:05 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Route' not found in /home/nit2bd/public_html/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/api.php on line 17
+[23-Oct-2026 05:57:12 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Artisan' not found in /home/nit2bd/public_html/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/console.php on line 17
+[23-Oct-2026 05:57:19 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\Facades\Broadcast' not found in /home/nit2bd/public_html/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/routes/channels.php on line 16

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" role="img" aria-label="Hosting server racks">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b1840"/><stop offset=".6" stop-color="#162b66"/><stop offset="1" stop-color="#091433"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a3d78"/><stop offset="1" stop-color="#16244f"/>
+    </linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fa2ff" stop-opacity=".2"/><stop offset=".5" stop-color="#8fd0ff"/><stop offset="1" stop-color="#3fa2ff" stop-opacity=".2"/>
+    </linearGradient>
+    <pattern id="p" width="60" height="10" patternUnits="userSpaceOnUse">
+      <rect x="5" y="3" width="50" height="2" rx="1" fill="url(#l)"/><circle cx="8" cy="7.5" r="1.1" fill="#5fd0ff"/>
+    </pattern>
+  </defs>
+  <ellipse cx="130" cy="186" rx="120" ry="10" fill="#9fbde8" opacity=".5"/>
+  <g><polygon points="10,70 30,62 30,170 10,176" fill="url(#s)"/><rect x="30" y="62" width="34" height="108" fill="url(#r)"/><rect x="33" y="70" width="28" height="94" fill="url(#p)"/></g>
+  <g><polygon points="56,52 80,42 80,176 56,182" fill="url(#s)"/><rect x="80" y="42" width="42" height="134" fill="url(#r)"/><rect x="84" y="52" width="34" height="118" fill="url(#p)"/></g>
+  <g><polygon points="112,30 140,18 140,180 112,186" fill="url(#s)"/><rect x="140" y="18" width="52" height="162" fill="url(#r)"/><rect x="144" y="30" width="44" height="144" fill="url(#p)"/></g>
+  <g><polygon points="186,44 206,36 206,178 186,184" fill="url(#s)"/><rect x="206" y="36" width="40" height="142" fill="url(#r)"/><rect x="210" y="46" width="32" height="126" fill="url(#p)"/></g>
+</svg>

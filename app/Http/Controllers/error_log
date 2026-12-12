@@ -1,0 +1,32 @@
+[23-Oct-2026 05:29:59 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Routing\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/Controller.php on line 10
+[23-Oct-2026 05:30:19 UTC] PHP Fatal error:  Uncaught Error: Class 'App\Http\Controllers\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/HomeController.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/HomeController.php on line 7
+[23-Oct-2026 05:30:26 UTC] PHP Fatal error:  Uncaught Error: Class 'App\Http\Controllers\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/AdminController.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/AdminController.php on line 31
+[23-Oct-2026 05:30:34 UTC] PHP Fatal error:  Uncaught Error: Class 'App\Http\Controllers\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/UserController.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/UserController.php on line 7
+[23-Oct-2026 05:58:25 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Routing\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/Controller.php on line 10
+[23-Oct-2026 05:58:32 UTC] PHP Fatal error:  Uncaught Error: Class 'App\Http\Controllers\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/HomeController.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/HomeController.php on line 7
+[23-Oct-2026 05:58:39 UTC] PHP Fatal error:  Uncaught Error: Class 'App\Http\Controllers\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/AdminController.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/AdminController.php on line 31
+[23-Oct-2026 05:58:46 UTC] PHP Fatal error:  Uncaught Error: Class 'App\Http\Controllers\Controller' not found in /home/nit2bd/public_html/app/Http/Controllers/UserController.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/Http/Controllers/UserController.php on line 7

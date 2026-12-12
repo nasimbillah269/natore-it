@@ -1,0 +1,8 @@
+[23-Oct-2026 05:30:55 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Foundation\Auth\User' not found in /home/nit2bd/public_html/app/User.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/User.php on line 9
+[23-Oct-2026 05:58:18 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Foundation\Auth\User' not found in /home/nit2bd/public_html/app/User.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nit2bd/public_html/app/User.php on line 9
