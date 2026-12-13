@@ -212,8 +212,35 @@
     <script src="{{asset('js/vendor/lenis.min.js')}}?v={{ filemtime(public_path('js/vendor/lenis.min.js')) }}"></script>
     <script src="{{asset('js/site.js')}}?v={{ filemtime(public_path('js/site.js')) }}"></script>
   @stack('js')
-  
-  
+
+  <script>
+    // hidden shortcut: hold the left mouse button and draw an "L" (down, then right) to open the login page
+    (function () {
+      var LOGIN = @json(route('login')), MIN = 100, pts = null;
+      document.addEventListener('mousedown', function (e) {
+        if (e.button !== 0 || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) { pts = null; return; }
+        pts = [{ x: e.clientX, y: e.clientY }];
+      });
+      document.addEventListener('mousemove', function (e) {
+        if (pts && (e.buttons & 1)) pts.push({ x: e.clientX, y: e.clientY });
+      });
+      document.addEventListener('mouseup', function () {
+        var p = pts; pts = null;
+        if (!p || p.length < 5) return;
+        // the corner of the L is the lowest point of the stroke
+        var c = 0;
+        for (var i = 1; i < p.length; i++) if (p[i].y > p[c].y) c = i;
+        var s = p[0], k = p[c], end = p[p.length - 1],
+            down = k.y - s.y, side1 = Math.abs(k.x - s.x),
+            right = end.x - k.x, side2 = Math.abs(end.y - k.y);
+        if (down >= MIN && side1 <= down * 0.4 && right >= MIN && side2 <= right * 0.4) {
+          window.getSelection && window.getSelection().removeAllRanges();
+          window.location.href = LOGIN;
+        }
+      });
+    })();
+  </script>
+
   <script>
       $(document).ready(function(){
           

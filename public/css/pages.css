@@ -400,6 +400,7 @@ body.nh-page .nc { padding: 0 0 90px; background: linear-gradient(180deg, #f7faf
   background: #ecfdf3; border: 1px solid #b7ebcd; color: #166534; font-size: 14.5px;
 }
 .nc-alert i { font-size: 18px; } .nc-alert span { flex: 1; }
+.nc-alert.nc-alert-error { background: #fdecec; border-color: #f5c2c2; color: #a61b1b; }
 .nc-alert button { border: 0; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; opacity: .6; }
 
 .nc-form { display: grid; gap: 16px; }

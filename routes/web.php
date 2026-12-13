@@ -62,6 +62,9 @@ Route::group(['prefix'=>'admin', 'as'=>'admin.','middleware'=>['auth','admin','p
 	/*****************Setting Route Start******************/
 	Route::get('/setting','AdminController@setting')->name('setting');
 	Route::post('/setting/update','AdminController@setting_update')->name('setting_update');
+	Route::get('/setting/mail','AdminController@mail_setting')->name('mail_setting');
+	Route::post('/setting/mail/update','AdminController@mail_setting_update')->name('mail_setting_update');
+	Route::post('/setting/mail/test','AdminController@mail_setting_test')->middleware('throttle:5,1')->name('mail_setting_test');
 	/*****************Setting Route End******************/
 
 	/*****************Slider Route Start******************/

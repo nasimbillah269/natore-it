@@ -102,8 +102,11 @@
                 </li>
                 @endif
                 @isset(json_decode(Auth::user()->permission->permission, true)['setting']['list'])
-                <li class="{{Request::is('admin/setting*')? 'active' : ''}}">
+                <li class="{{Request::is('admin/setting') || Request::is('admin/setting/update')? 'active' : ''}}">
                     <a href="{{route('admin.setting')}}"><i class="fa fa-cog"></i> <span class="nav-label">Setting</span></a>
+                </li>
+                <li class="{{Request::is('admin/setting/mail*')? 'active' : ''}}">
+                    <a href="{{route('admin.mail_setting')}}"><i class="fa fa-envelope"></i> <span class="nav-label">Mail Setting</span></a>
                 </li>
                 @endisset
                 @isset(json_decode(Auth::user()->permission->permission, true)['sliders']['list'])

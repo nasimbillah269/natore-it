@@ -178,7 +178,7 @@
     <button type="button" class="nh-lead-x" data-lead-close aria-label="Close"><i class="fa fa-times"></i></button>
     <div class="nh-lead-form-wrap">
       <div class="nh-lead-icon"><i class="fa fa-unlock-alt"></i></div>
-      <h3 id="nhLeadTitle">See full details of <span class="nh-lead-soft">ERP Software</span></h3>
+      <h3 id="nhLeadTitle">See full details of <span class="nh-lead-soft">Garments ERP Software</span></h3>
       <p>Enter your phone number to view the features and demo. Our team may call you to help with setup.</p>
       <form class="nh-lead-form" action="{{ route('software_lead') }}" method="post" novalidate>
         @csrf
@@ -189,7 +189,7 @@
         </label>
         <label class="nh-lead-field">
           <span>Phone Number <b>*</b></span>
-          <span class="nh-lead-input"><i class="fa fa-phone"></i><input type="tel" name="phone" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX" required></span>
+          <span class="nh-lead-input"><i class="fa fa-phone"></i><input type="tel" name="phone" maxlength="11" autocomplete="tel" inputmode="numeric" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" required></span>
         </label>
         <div class="nh-lead-err" role="alert"></div>
         <button type="submit" class="nh-lead-submit"><span>View Details</span><i class="fa fa-arrow-right"></i></button>
@@ -681,18 +681,32 @@
       });
       $(box).on('click', '[data-lead-close]', close);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+      // phone: digits only, a pasted +880 / 880 prefix becomes 0, max 11 digits
+      form.phone.addEventListener('input', function () {
+        var v = this.value.replace(/\D/g, '');
+        if (/^880/.test(v)) v = v.slice(2);
+        if (v.length > 11) v = v.slice(0, 11);
+        if (this.value !== v) this.value = v;
+        if (err.textContent) err.textContent = '';
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var phone = form.phone.value.trim();
-        if (!/^\+?[0-9][0-9\s\-()]{6,24}$/.test(phone)) { err.textContent = 'Please enter a valid phone number.'; form.phone.focus(); return; }
+        if (!/^01[3-9][0-9]{8}$/.test(phone)) {
+          err.textContent = phone.length !== 11 ? 'Phone number must be exactly 11 digits (e.g. 017XXXXXXXX).' : 'Please enter a valid Bangladeshi mobile number (013 to 019).';
+          form.phone.focus(); return;
+        }
         err.textContent = ''; btn.disabled = true; btn.classList.add('is-busy');
-        $.ajax({ url: form.action, method: 'POST', data: $(form).serialize(), headers: { Accept: 'application/json' } })
-          .done(function (res) {
-            try { localStorage.setItem('nhLeadPhone', '1'); } catch (x) {}
-            box.classList.add('is-done');
-            setTimeout(function () { window.location.href = res.redirect || target; }, 1100);
-          })
-          .fail(function (xhr) {
+        function finish(url) {
+          try { localStorage.setItem('nhLeadPhone', '1'); } catch (x) {}
+          box.classList.add('is-done');
+          setTimeout(function () { window.location.href = url || target; }, 1100);
+        }
+        // the number is saved before the notification mail goes out, so a slow mail server must never keep the visitor waiting
+        $.ajax({ url: form.action, method: 'POST', data: $(form).serialize(), headers: { Accept: 'application/json' }, timeout: 6000 })
+          .done(function (res) { finish(res.redirect); })
+          .fail(function (xhr, status) {
+            if (status === 'timeout') { finish(); return; }
             var j = xhr.responseJSON, m = 'Something went wrong. Please try again.';
             if (xhr.status === 422 && j && j.errors) { m = (j.errors.phone || j.errors.name || j.errors.software || [m])[0]; }
             else if (xhr.status === 429) { m = 'Too many tries. Please wait a minute.'; }

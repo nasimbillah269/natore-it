@@ -48,7 +48,7 @@
 
     <div class="nc-grid">
       {{-- form --}}
-      <div class="nc-card nc-form-card">
+      <div class="nc-card nc-form-card" id="send-message">
         <span class="nc-kicker"><i class="fa fa-comments"></i> Get in touch</span>
         <h2>Send us a message</h2>
         <p class="nc-lead">Tell us about your project or problem. Our team usually replies within a few hours, and support is open 24/7.</p>
@@ -56,9 +56,16 @@
         @if(session()->has('success'))
           <div class="nc-alert" role="status"><i class="fa fa-check-circle"></i><span>{{ session()->get('success') }}</span><button type="button" aria-label="Close" onclick="this.parentNode.remove()">&times;</button></div>
         @endif
+        @if(session()->has('error'))
+          <div class="nc-alert nc-alert-error" role="alert"><i class="fa fa-exclamation-circle"></i><span>{{ session()->get('error') }}</span><button type="button" aria-label="Close" onclick="this.parentNode.remove()">&times;</button></div>
+        @endif
 
         <form action="{{route('notifymail')}}" method="post" id="demo-form" class="nc-form">
           @csrf
+          {{-- spam trap: hidden from people, bots fill it in --}}
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
+          </div>
           <div class="nc-row">
             <label class="nc-field">
               <span class="nc-label">First name</span>
@@ -99,10 +106,7 @@
             {!! $ncErr('message') !!}
           </label>
           <div class="nc-submit-row">
-            <button type="submit" class="nc-submit g-recaptcha"
-                data-sitekey="6LfJ_8cZAAAAAC3-F1rqeyUxBLiJuuy2TXl_S0LL"
-                data-callback='onSubmit'
-                data-action='submit'><span>Send Message</span><i class="fa fa-paper-plane"></i></button>
+            <button type="submit" class="nc-submit"><span>Send Message</span><i class="fa fa-paper-plane"></i></button>
             <small class="nc-safe"><i class="fa fa-lock"></i> Your details are safe with us. No spam.</small>
           </div>
         </form>
@@ -143,21 +147,17 @@
 
 @endsection
 @push('js')
-<script src="https://www.google.com/recaptcha/api.js"></script>
 <script>
-   function onSubmit(token) {
-     document.getElementById("demo-form").submit();
-   }
- </script>
-<!--<script src="https://www.google.com/recaptcha/api.js?render=reCAPTCHA_site_key"></script>-->
-<!--   <script>-->
-<!--      function onClick(e) {-->
-<!--        e.preventDefault();-->
-<!--        grecaptcha.ready(function() {-->
-<!--          grecaptcha.execute('6LfJ_8cZAAAAAC3-F1rqeyUxBLiJuuy2TXl_S0LL', {action: 'submit'}).then(function(token) {-->
-<!--          // Add your logic to submit to your backend server here.-->
-<!--          });-->
-<!--        });-->
-<!--      }-->
-<!--  </script>-->
+  // one click = one message: show "Sending..." and block double submits
+  (function () {
+    var form = document.getElementById('demo-form');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+      var btn = form.querySelector('.nc-submit');
+      if (btn.disabled) return;
+      btn.disabled = true; btn.style.opacity = '.75'; btn.style.cursor = 'wait';
+      btn.querySelector('span').textContent = 'Sending...';
+    });
+  })();
+</script>
 @endpush

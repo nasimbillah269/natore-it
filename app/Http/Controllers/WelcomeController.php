@@ -368,16 +368,33 @@ class WelcomeController extends Controller
             'last_name' => 'required|max:191',
             'address' => 'required|max:191',
             'phone_number' => 'required|max:191',
-            'email' => 'required|max:191',
+            'email' => 'required|email|max:191',
             'subject' => 'required|max:191',
             'message' => 'required|max:500',
 
         ]);
-        
 
-     Mail::to('info@natoreit.com')->send(new NotifyMail($r));
-    Session()->flash('success','Mail Send Success. We are response as soon as possible.');
-    return back();
+        // the hidden "website" field is a bot trap: people never see it, so if it is filled just pretend it worked
+        if (filled($r->input('website'))) {
+            Session()->flash('success','Mail Send Success. We are response as soon as possible.');
+            return redirect()->to(url()->previous().'#send-message');
+        }
+
+        // Recipient and SMTP come from Admin > Mail Setting
+        $site = \App\General::site();
+        $to = $site ? $site->contactRecipient() : 'info@natoreit.com';
+        $from = $site ? $site->applyMailConfig() : [];
+
+        try {
+            Mail::to($to)->send(new NotifyMail($r, $from));
+        } catch (\Throwable $e) {
+            \Log::error('Contact form mail failed: '.$e->getMessage());
+            Session()->flash('error','Sorry, your message could not be sent right now. Please call us or try again later.');
+            return redirect()->to(url()->previous().'#send-message')->withInput();
+        }
+        Session()->flash('success','Thank you! Your message has been sent. We will get back to you as soon as possible.');
+        // jump back to the form so the message is seen right away
+        return redirect()->to(url()->previous().'#send-message');
     }
     
     public function subscribe(Request $r){
@@ -392,13 +409,21 @@ class WelcomeController extends Controller
      * it is saved, then they are sent on to that software's details page.
      */
     public function softwareLead(Request $r){
+        // accept +8801XXXXXXXXX / 8801XXXXXXXXX too, but always store the 11 digit 01XXXXXXXXX form
+        $phone = preg_replace('/\D/', '', (string) $r->input('phone'));
+        if (str_starts_with($phone, '880')) {
+            $phone = substr($phone, 2);
+        }
+        $r->merge(['phone' => $phone]);
+
         $data = $r->validate([
             'software' => 'required|integer',
             'name'     => 'nullable|string|max:100',
-            'phone'    => ['required', 'string', 'max:30', 'regex:/^\+?[0-9][0-9\s\-()]{6,24}$/'],
+            'phone'    => ['required', 'digits:11', 'regex:/^01[3-9][0-9]{8}$/'],
         ], [
             'phone.required' => 'Please enter your phone number.',
-            'phone.regex'    => 'Please enter a valid phone number.',
+            'phone.digits'   => 'Phone number must be exactly 11 digits (e.g. 017XXXXXXXX).',
+            'phone.regex'    => 'Please enter a valid Bangladeshi mobile number (013 to 019).',
         ]);
 
         // only active tabs that have a details link can collect leads; the link comes from the database, never from the request
@@ -407,13 +432,27 @@ class WelcomeController extends Controller
             return response()->json(['message' => 'This software is not available right now.', 'errors' => ['software' => ['This software is not available right now.']]], 422);
         }
 
-        SoftwareLead::create([
+        $lead = SoftwareLead::create([
             'name'       => $data['name'] ?? null,
-            'phone'      => preg_replace('/[\s\-()]/', '', $data['phone']),
+            'phone'      => $data['phone'],
             'software'   => Str::limit($tab->title, 100, ''),
             'ip'         => $r->ip(),
             'user_agent' => Str::limit((string) $r->userAgent(), 250, ''),
         ]);
+
+        // notify the admin at the Mail Setting address; sent after the response so the popup stays fast,
+        // and a mail failure never stops the visitor from reaching the page
+        $link = $tab->link();
+        dispatch(function () use ($lead, $link) {
+            try {
+                $site = \App\General::site();
+                $to   = $site ? $site->contactRecipient() : 'info@natoreit.com';
+                $from = $site ? $site->applyMailConfig() : [];
+                Mail::to($to)->send(new \App\Mail\SoftwareLeadMail($lead, $link, $from));
+            } catch (\Throwable $e) {
+                \Log::error('Software lead mail failed: '.$e->getMessage());
+            }
+        })->afterResponse();
 
         return response()->json([
             'success'  => true,

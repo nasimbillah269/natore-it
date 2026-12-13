@@ -81,24 +81,7 @@
               <td class="lead-actions">
                 <a href="tel:{{ $lead->phone }}" class="btn btn-xs btn-primary"><i class="fa fa-phone"></i> Call</a>
                 <a href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener" class="btn btn-xs btn-success"><i class="fa fa-whatsapp"></i> WhatsApp</a>
-                <a href="#leadDelete{{ $lead->id }}" class="btn btn-xs btn-danger" data-toggle="modal"><i class="fa fa-trash"></i></a>
-                <div class="modal fade" id="leadDelete{{ $lead->id }}" tabindex="-1" role="dialog" aria-hidden="true">
-                  <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                      <div class="modal-header" style="padding: 6px 15px;">
-                        <a class="modal-title">Confirmation</a>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                      </div>
-                      <div class="modal-body" style="padding: 6px 15px;"><p>Delete the lead {{ $lead->phone }}?</p></div>
-                      <div class="modal-footer" style="padding: 6px 15px;">
-                        <form action="{{ route('admin.software_leads_delete', $lead->id) }}" method="post" style="margin:0">
-                          @csrf
-                          <button type="submit" class="btn btn-info" style="padding: 2px 15px;">Yes</button>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <button type="button" class="btn btn-xs btn-danger js-lead-del" data-url="{{ route('admin.software_leads_delete', $lead->id) }}" data-phone="{{ $lead->phone }}" title="Delete"><i class="fa fa-trash"></i></button>
               </td>
             </tr>
             @endforeach
@@ -114,6 +97,34 @@
   </div>
 </div>
 
+{{-- one shared delete dialog, outside the table so it is never hidden under the backdrop --}}
+<div class="modal fade" id="leadDeleteModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header" style="padding: 6px 15px;">
+        <a class="modal-title">Confirmation</a>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body" style="padding: 6px 15px;"><p>Delete the lead <strong id="leadDeletePhone"></strong>?</p></div>
+      <div class="modal-footer" style="padding: 6px 15px;">
+        <button type="button" class="btn btn-default" data-dismiss="modal" style="padding: 2px 15px;">Cancel</button>
+        <form id="leadDeleteForm" action="" method="post" style="margin:0">
+          @csrf
+          <button type="submit" class="btn btn-danger" style="padding: 2px 15px;">Yes, delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
 @endsection
 @push('js')
+<script>
+  // delegated, so it also works for rows on other DataTables pages
+  $(document).on('click', '.js-lead-del', function () {
+    $('#leadDeleteForm').attr('action', $(this).data('url'));
+    $('#leadDeletePhone').text($(this).data('phone'));
+    $('#leadDeleteModal').appendTo('body').modal('show');
+  });
+</script>
 @endpush

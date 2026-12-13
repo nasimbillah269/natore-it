@@ -35,6 +35,7 @@ trait UserPermission{
 				empty(json_decode($activerole->permission, true)['noticenews']['delete']) && \Route::is('admin.notice_news_update') ||
 
 				empty(json_decode($activerole->permission, true)['setting']['list']) && \Route::is('admin.setting') ||
+				empty(json_decode($activerole->permission, true)['setting']['list']) && \Route::is('admin.mail_setting*') ||
 
 				empty(json_decode($activerole->permission, true)['sliders']['list']) && \Route::is('admin.slider') ||
 				empty(json_decode($activerole->permission, true)['sliders']['add']) && \Route::is('admin.slider_create') ||

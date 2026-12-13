@@ -71,6 +71,7 @@
                 <span class="nh-ico"><i class="fa fa-thumbs-o-up"></i></span>
                 <span><h4>Reseller Hosting</h4><p>Business Class Hosting Experience</p></span>
               </a>
+              {{-- hidden for now: Master Reseller & Alpha Master Reseller
               <a href="{{route('master_reseller_hosting')}}" class="nh-mega-item">
                 <span class="nh-ico"><i class="fa fa-server"></i></span>
                 <span><h4>Master Reseller Hosting</h4><p>Cheap Master Reseller Hosting</p></span>
@@ -79,6 +80,7 @@
                 <span class="nh-ico"><i class="fa fa-server"></i></span>
                 <span><h4>Alpha Master Reseller</h4><p>Cheap Alpha Reseller Hosting</p></span>
               </a>
+              --}}
             </div>
             <a href="https://billing.natoreit.com/cart.php" class="nh-mega-promo">
               <h3>Our All Package</h3>
@@ -89,7 +91,7 @@
         <li class="{{ $nhOn('web_design','erpSoftware','multiVendorEcommerce','posSoftware','crmSoftware','softwareSolution') }}">
           <a href="{{route('web_design')}}">Software <i class="fa fa-angle-down"></i></a>
           <ul class="nh-drop">
-            <li><a href="{{route('erpSoftware')}}"><i class="fa fa-cogs"></i> ERP Software</a></li>
+            <li><a href="{{route('erpSoftware')}}"><i class="fa fa-cogs"></i> Garments ERP Software</a></li>
             <li><a href="{{route('posSoftware')}}"><i class="fa fa-desktop"></i> Pos Software</a></li>
             <li><a href="{{route('crmSoftware')}}"><i class="fa fa-desktop"></i> CRM Software</a></li>
             <li><a href="{{route('softwareSolution')}}"><i class="fa fa-code"></i> Software Solution</a></li>
@@ -144,14 +146,16 @@
               <li><a href="{{route('wordpress_hosting')}}"><i class="fa fa-wordpress"></i> WordPress Hosting</a></li>
               <li><a href="{{route('ecommerce_hosting')}}"><i class="fa fa-cart-plus"></i> E-commerce Hosting</a></li>
               <li><a href="{{route('reseller_hosting')}}"><i class="fa fa-thumbs-o-up"></i> Reseller Hosting</a></li>
+{{-- hidden for now:
               <li><a href="{{route('master_reseller_hosting')}}"><i class="fa fa-sitemap"></i> Master Reseller Hosting</a></li>
               <li><a href="{{route('alpha_master_reseller_hosting')}}"><i class="fa fa-rocket"></i> Alpha Master Reseller</a></li>
+--}}
             </ul></div>
           </li>
           <li class="has-sub {{ $nhSoftOn }}">
             <button type="button" class="nh-dn-toggle" aria-expanded="false"><span class="nh-dn-ic"><i class="fa fa-code"></i></span>Software<i class="fa fa-angle-down nh-dn-caret"></i></button>
             <div class="nh-dn-sub"><ul>
-              <li><a href="{{route('erpSoftware')}}"><i class="fa fa-cogs"></i> ERP Software</a></li>
+              <li><a href="{{route('erpSoftware')}}"><i class="fa fa-cogs"></i> Garments ERP Software</a></li>
               <li><a href="{{route('posSoftware')}}"><i class="fa fa-shopping-basket"></i> POS Software</a></li>
               <li><a href="{{route('crmSoftware')}}"><i class="fa fa-users"></i> CRM Software</a></li>
               <li><a href="{{route('softwareSolution')}}"><i class="fa fa-laptop"></i> Software Solution</a></li>

@@ -157,11 +157,141 @@
         text-overflow: ellipsis;
     }
 
+    /* live demo credentials */
+    .erp-demo {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        background: linear-gradient(135deg, #0d2247 0%, #0d6efd 100%);
+        border-radius: 14px;
+        padding: 28px 30px;
+        margin-bottom: 30px;
+        color: #fff;
+        box-shadow: 0 10px 25px rgba(13, 110, 253, .25);
+        position: relative;
+        overflow: hidden;
+    }
+    .erp-demo::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .07);
+        pointer-events: none;
+    }
+    .erp-demo-intro { flex: 0 0 30%; }
+    .erp-demo-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .15);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+    }
+    .erp-demo-badge i { color: #4ade80; font-size: 9px; }
+    .erp-demo .erp-demo-intro h3 {
+        color: #fff !important;
+        font-size: 24px;
+        font-weight: 700;
+        margin: 12px 0 8px;
+    }
+    .erp-demo-intro p {
+        color: rgba(255, 255, 255, .85);
+        font-size: 14.5px;
+        line-height: 1.6;
+        margin: 0;
+    }
+    .erp-demo-creds {
+        flex: 1;
+        display: grid;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+    }
+    .erp-demo-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: #1e293b;
+    }
+    .erp-demo-row > i {
+        flex: 0 0 36px;
+        height: 36px;
+        line-height: 36px;
+        text-align: center;
+        border-radius: 8px;
+        background: #e8f0fe;
+        color: #0d6efd;
+        font-size: 16px;
+    }
+    .erp-demo-row div { flex: 1; min-width: 0; }
+    .erp-demo-row small {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+    }
+    .erp-demo-row code {
+        display: block;
+        background: none;
+        padding: 0;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .erp-copy {
+        flex: 0 0 auto;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 6px;
+        padding: 5px 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all .2s;
+    }
+    .erp-copy:hover { background: #0d6efd; border-color: #0d6efd; color: #fff; }
+    .erp-copy.is-copied { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .erp-demo-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 4px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: #ffc107;
+        color: #0d2247 !important;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none !important;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .erp-demo-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .2); }
+
     @media only screen and (max-width: 769px) {
         .section-title {
             font-size: 20px;
         }
         .erp-thumbs { grid-template-columns: repeat(2, 1fr); }
+        .erp-demo { flex-direction: column; align-items: stretch; gap: 18px; padding: 22px 18px; }
+        .erp-demo-intro h3 { font-size: 20px; }
     }
 </style>
 @endpush @section('contents')
@@ -171,6 +301,11 @@
     ['img' => 'images/software/erp-dashboard-2.png', 'title' => 'HR & Attendance Overview'],
     ['img' => 'images/software/erp-dashboard-3.png', 'title' => 'Accounting Overview'],
     ['img' => 'images/software/erp-dashboard-4.png', 'title' => 'Inventory Overview'],
+  ];
+  $erpDemo = [
+    'url'      => 'https://garmenterp.nit.hostrb.com/login',
+    'email'    => 'admin@gmail.com',
+    'password' => '123456789',
   ];
 @endphp
 <!--Page Head Start-->
@@ -197,6 +332,33 @@
                             and each user only sees the menus their role allows. From the first sample to the final shipment, you can track orders, stock and cash
                             in one place and make faster, smarter decisions.
                         </p>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="erp-demo" id="erpDemo">
+                        <div class="erp-demo-intro">
+                            <span class="erp-demo-badge"><i class="fa fa-circle" aria-hidden="true"></i> Live Demo</span>
+                            <h3>Try the ERP Yourself</h3>
+                            <p>Log in to the demo with the credentials below and explore every module: HR, accounts, inventory, merchandising and more.</p>
+                        </div>
+                        <div class="erp-demo-creds">
+                            <div class="erp-demo-row">
+                                <i class="fa fa-globe" aria-hidden="true"></i>
+                                <div><small>Login URL</small><code>{{ $erpDemo['url'] }}</code></div>
+                                <button type="button" class="erp-copy" data-copy="{{ $erpDemo['url'] }}"><i class="fa fa-copy" aria-hidden="true"></i> Copy</button>
+                            </div>
+                            <div class="erp-demo-row">
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                                <div><small>Email</small><code>{{ $erpDemo['email'] }}</code></div>
+                                <button type="button" class="erp-copy" data-copy="{{ $erpDemo['email'] }}"><i class="fa fa-copy" aria-hidden="true"></i> Copy</button>
+                            </div>
+                            <div class="erp-demo-row">
+                                <i class="fa fa-key" aria-hidden="true"></i>
+                                <div><small>Password</small><code>{{ $erpDemo['password'] }}</code></div>
+                                <button type="button" class="erp-copy" data-copy="{{ $erpDemo['password'] }}"><i class="fa fa-copy" aria-hidden="true"></i> Copy</button>
+                            </div>
+                            <a href="{{ $erpDemo['url'] }}" target="_blank" rel="noopener" class="erp-demo-btn"><i class="fa fa-sign-in" aria-hidden="true"></i> Login to Live Demo</a>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-12">
@@ -443,6 +605,32 @@
           cap.textContent = b.getAttribute('data-title');
           main.classList.remove('is-fading');
         }, 250);
+      });
+    });
+  })();
+
+  // demo credentials: copy to clipboard
+  (function () {
+    var btns = document.querySelectorAll('#erpDemo .erp-copy');
+    function fallback(text) {
+      var t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      var original = b.innerHTML;
+      b.addEventListener('click', function () {
+        var text = b.getAttribute('data-copy');
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(function () { fallback(text); });
+        } else {
+          fallback(text);
+        }
+        b.classList.add('is-copied');
+        b.innerHTML = '<i class="fa fa-check" aria-hidden="true"></i> Copied';
+        setTimeout(function () { b.classList.remove('is-copied'); b.innerHTML = original; }, 1500);
       });
     });
   })();

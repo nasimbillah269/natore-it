@@ -17,9 +17,11 @@ class NotifyMail extends Mailable
      * @return void
      */
     public $data;
-    public function __construct($r)
+    public $fromMail;
+    public function __construct($r, array $from = [])
     {
         $this->data =$r;
+        $this->fromMail = $from + ['address' => 'info@natoreit.com', 'name' => 'Natore-IT'];
     }
 
     /**
@@ -30,6 +32,13 @@ class NotifyMail extends Mailable
     public function build()
     {
         $d =$this->data;
-        return $this->from('info@natoreit.com')->subject('Customer Contact From Natore-IT')->view('mails.notify', compact('d'));
+        $mail = $this->from($this->fromMail['address'], $this->fromMail['name'])
+            ->subject('Customer Contact From Natore-IT: '.$d->subject)
+            ->view('mails.notify', compact('d'));
+        // so "Reply" in the inbox goes straight to the visitor
+        if (filter_var($d->email, FILTER_VALIDATE_EMAIL)) {
+            $mail->replyTo($d->email, trim($d->first_name.' '.$d->last_name));
+        }
+        return $mail;
     }
 }

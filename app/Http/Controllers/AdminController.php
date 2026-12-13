@@ -60,6 +60,73 @@ class AdminController extends Controller
         return view('admin.setting.general',compact('general'));
     }
 
+    /* ---------- Mail Setting: SMTP + contact form receiver ---------- */
+    public function mail_setting(){
+        $general = General::latest()->first();
+        if(!$general){
+            Session::flash('error','General Setting Data Not Found');
+            return redirect()->route('admin.dashboard');
+        }
+        return view('admin.setting.mail', compact('general'));
+    }
+
+    public function mail_setting_update(Request $r){
+        $general = General::latest()->first();
+        if(!$general){
+            Session::flash('error','General Setting Data Not Found');
+            return redirect()->back();
+        }
+        $data = $r->validate([
+            'contact_mail'      => 'required|email|max:191',
+            'mail_from_address' => 'nullable|email|max:191',
+            'mail_from_name'    => 'nullable|string|max:191',
+            'mail_driver'       => 'required|in:smtp,sendmail,log',
+            'mail_host'         => 'nullable|required_if:mail_driver,smtp|string|max:191',
+            'mail_port'         => 'nullable|required_if:mail_driver,smtp|integer|between:1,65535',
+            'mail_encryption'   => 'nullable|in:tls,ssl',
+            'mail_username'     => 'nullable|string|max:191',
+            'mail_password'     => 'nullable|string|max:191',
+        ], [
+            'contact_mail.required' => 'Contact form messages need a receiving email address.',
+            'mail_host.required_if' => 'Mail Host is required for SMTP.',
+            'mail_port.required_if' => 'Mail Port is required for SMTP.',
+        ]);
+
+        // blank password = keep the saved one
+        if (!empty($data['mail_password'])) {
+            $general->mail_password = \Illuminate\Support\Facades\Crypt::encryptString($data['mail_password']);
+        }
+        unset($data['mail_password']);
+        $general->forceFill($data);
+        $general->mail_status = $r->boolean('mail_status');
+        $general->save();
+
+        Session::flash('success','Mail Setting Updated Successfully');
+        return redirect()->back();
+    }
+
+    /** Sends a test mail to the contact address with the saved settings. */
+    public function mail_setting_test(){
+        $general = General::latest()->first();
+        if(!$general){
+            Session::flash('error','General Setting Data Not Found');
+            return redirect()->back();
+        }
+        $to = $general->contactRecipient();
+        $from = $general->applyMailConfig();
+        try {
+            \Mail::raw("This is a test mail from ".url('/')." Mail Setting.\n\nIf you got this, contact form messages will reach this inbox.", function ($m) use ($to, $from) {
+                $m->to($to)->from($from['address'], $from['name'])->subject('Test Mail - Natore-IT Mail Setting');
+            });
+        } catch (\Throwable $e) {
+            \Log::error('Mail setting test failed: '.$e->getMessage());
+            Session::flash('error','Test mail failed: '.\Illuminate\Support\Str::limit($e->getMessage(), 250));
+            return redirect()->back();
+        }
+        Session::flash('success','Test mail sent to '.$to.($general->mail_status ? '' : ' (Mail Setting is not Active, so .env SMTP was used)').'. Check the inbox and spam folder.');
+        return redirect()->back();
+    }
+
     public function setting_update(Request $r){
         $general =General::latest()->first();
         if(!$general){
