@@ -113,12 +113,12 @@ class WelcomeController extends Controller
     
     
     public function about_us(){
-        $users =User::where('serial','<>',null)->orderBy('serial','asc')->paginate(250);
+        $users =User::where('serial','<>',null)->where('status',true)->orderBy('serial','asc')->paginate(250);
         return view('welcome.pages.about_us',compact('users'));
     }
     
     public function our_team($slug){
-        $user =User::where('slug',$slug)->first();
+        $user =User::where('slug',$slug)->where('serial','<>',null)->where('status',true)->first();
         if(!$user){
         Session()->flash('error','You Are Not Found');
         return redirect()->back(); 
