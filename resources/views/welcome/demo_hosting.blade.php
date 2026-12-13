@@ -20,7 +20,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <h2 style="background: #2a363f;padding: 5px 10px;text-transform: uppercase;font-weight: bold;color: white;font-size: 30px;">Our Demo Hosting</h2>
+                <h2 style="background: #2a363f;padding: 5px 10px;text-transform: uppercase;font-weight: bold;color: #fff !important;font-size: 30px;">Our Demo Hosting</h2>
                 
                 <div style="background: #f5f5f5;color: #666;font-size: 14px;margin: 20px 0;overflow: auto;padding: 20px;font-family: monospace;border: 1px solid #dfdada;">
                 
