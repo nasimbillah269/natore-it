@@ -23,8 +23,8 @@
         <div class="row">
             <div class="col-md-6" style="padding: 0;">
                 <div class="website-running">
-                    <img src="{{asset('images/site-img33.jpg')}}" alt="We Keeps Your Website Up and Running" />
-                    <p>We Keeps Your Website Up and Running</p>
+                    <img src="{{asset('images/site-img33.jpg')}}" alt="We Keeps Your Website &amp; Software Up and Running" />
+                    <p>We Keeps Your Website &amp; Software Up and Running</p>
                 </div>
             </div>
             <div class="col-md-6" style="padding: 0;">
