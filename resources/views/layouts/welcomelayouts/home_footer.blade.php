@@ -133,7 +133,6 @@
         <nav>
           <a href="{{route('terms_service')}}">Terms &amp; Service</a><span>|</span><a href="{{route('privacy_policy')}}">Privacy Policy</a>
         </nav>
-        <button type="button" class="nh-ft-top" aria-label="Back to top"><i class="fa fa-angle-up"></i></button>
       </div>
     </div>
   </div>

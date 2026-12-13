@@ -578,13 +578,6 @@ body.nh-home .nh-ft-social a i { font-size: 16px; }
 .nh-ft-bottom-right { display: flex; align-items: center; gap: 24px; }
 .nh-footer-bottom nav { display: flex; align-items: center; gap: 14px; font-size: 14.5px; }
 .nh-footer-bottom nav span { color: rgba(255, 255, 255, .7); }
-.nh-ft-top {
-  width: 44px; height: 44px; border-radius: 50%; color: #fff; cursor: pointer; transition: transform .2s;
-  background: radial-gradient(circle at 35% 28%, #2a63d6 0%, #133c9e 60%, #0c2a78 100%); border: 1px solid rgba(130, 185, 255, .5);
-  box-shadow: 0 0 0 4px rgba(47, 123, 255, .12), 0 10px 24px rgba(0, 0, 0, .4), inset 0 2px 8px rgba(255, 255, 255, .15);
-}
-body.nh-home .nh-ft-top i { font-size: 22px; line-height: 1; }
-.nh-ft-top:hover { transform: translateY(-3px); }
 
 /* ---- help number + newsletter strip ---- */
 .nh-ft-strip { position: relative; z-index: 1; border-bottom: 1px solid var(--ft-line); }

@@ -42,7 +42,7 @@
      .hosting-price-package-div {
         margin: 0px 0 !important;
         padding-top: 10px;
-        background-color: #f1f5f9;
+        background-color: transparent; /* same as page background, so no visible seam under the banner */
     }
     
      .feature-section {

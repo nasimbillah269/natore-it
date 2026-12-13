@@ -25,13 +25,13 @@
   var $header = $('#nhHeader'), $top = $('#nhToTop'), ticking = false;
   function onScroll() {
     ticking = false;
-    var y = window.pageYOffset, docH = document.documentElement.scrollHeight;
+    var y = window.pageYOffset;
     $header.toggleClass('is-stuck', y > 10);
-    $top.toggleClass('is-visible', y > 500 && y + window.innerHeight < docH - 140);
+    $top.toggleClass('is-visible', y > 500);
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  $top.add('.nh-ft-top').on('click', function () { window.nhScrollTo(0); });
+  $top.on('click', function () { window.nhScrollTo(0); });
 
   // filter buttons (portfolio): highlight the chosen one
   $(document).on('click', '.filter-button', function () { $(this).addClass('is-active').siblings('.filter-button').removeClass('is-active'); });

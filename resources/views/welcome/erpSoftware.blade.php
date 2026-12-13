@@ -16,7 +16,7 @@
     .hosting-price-package-div {
         margin: 0px 0 !important;
         padding-top: 10px;
-        background-color: #f1f5f9;
+        background-color: transparent; /* same as page background, so no visible seam under the banner */
     }
 
     .feature-section {
@@ -210,7 +210,9 @@
     }
     .erp-demo-creds {
         flex: 1;
+        min-width: 0;
         display: grid;
+        grid-template-columns: minmax(0, 1fr); /* long URL can't stretch the box past the screen */
         gap: 10px;
         position: relative;
         z-index: 1;
@@ -292,6 +294,10 @@
         .erp-thumbs { grid-template-columns: repeat(2, 1fr); }
         .erp-demo { flex-direction: column; align-items: stretch; gap: 18px; padding: 22px 18px; }
         .erp-demo-intro h3 { font-size: 20px; }
+        .erp-demo-intro, .erp-demo-creds { flex: none; }
+        .erp-demo-row { padding: 10px; gap: 10px; }
+        .erp-demo-row code { font-size: 13px; white-space: normal; overflow-wrap: anywhere; } /* show the full URL on 2 lines */
+        .erp-copy { padding: 5px 8px; }
     }
 </style>
 @endpush @section('contents')
