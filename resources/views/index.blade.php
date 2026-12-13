@@ -135,12 +135,16 @@
       <div class="nh-soft-pane {{ $loop->first ? 'is-active' : '' }}" role="tabpanel" id="nhSoftPane{{ $tab->id }}" aria-labelledby="nhSoftTab{{ $tab->id }}" @unless($loop->first) hidden @endunless>
         <div class="nh-soft-frame">
           <div class="nh-soft-bar"><i></i><i></i><i></i><span>{{ $tab->address_text ?: $tab->title }}</span></div>
-          @php $slides = $tab->slides(); @endphp
+          @php
+            $slides = $tab->slides();
+            $slidePaths = $tab->slidePaths();
+            $imgSizes = '(max-width: 1280px) calc(100vw - 48px), 1232px';
+          @endphp
           @if(count($slides) > 1)
           <div class="nh-soft-slider" aria-roledescription="carousel" aria-label="{{ $tab->title }} screenshots">
             <div class="nh-soft-track">
-              @foreach($slides as $src)
-              <img src="{{ $src }}" alt="{{ $tab->title }} screen {{ $loop->iteration }} of {{ count($slides) }}" loading="lazy" @unless($loop->first) aria-hidden="true" @endunless>
+              @foreach($slidePaths as $p)
+              <img src="{{ \App\Support\Img::url($p, 1200) }}" srcset="{{ \App\Support\Img::srcset($p, [640, 960, 1200, 1600]) }}" sizes="{{ $imgSizes }}" alt="{{ $tab->title }} screen {{ $loop->iteration }} of {{ count($slides) }}" loading="lazy" @unless($loop->first) aria-hidden="true" @endunless>
               @endforeach
             </div>
             <button type="button" class="nh-soft-nav is-prev" aria-label="Previous screen"><i class="fa fa-angle-left"></i></button>
@@ -153,7 +157,7 @@
           </div>
           @elseif(count($slides))
           @php $sz = @getimagesize(public_path($tab->image)); @endphp
-          <img src="{{ $slides[0] }}" alt="{{ $tab->title }} admin panel demo" loading="lazy" @if($sz && $sz[1] && $sz[0] / $sz[1] > 1.9) class="is-wide" style="aspect-ratio: {{ $sz[0] }} / {{ $sz[1] }}" @endif>
+          <img src="{{ \App\Support\Img::url($slidePaths[0], 1200) }}" srcset="{{ \App\Support\Img::srcset($slidePaths[0], [640, 960, 1200, 1600]) }}" sizes="{{ $imgSizes }}" alt="{{ $tab->title }} admin panel demo" loading="lazy" @if($sz && $sz[1] && $sz[0] / $sz[1] > 1.9) class="is-wide" style="aspect-ratio: {{ $sz[0] }} / {{ $sz[1] }}" @endif>
           @endif
         </div>
         @if($tab->description || $tab->link())
@@ -306,32 +310,32 @@
     <div class="nh-why-grid">
       <div class="nh-why-card">
         <div class="nh-ico"><i class="fa fa-download"></i></div>
-        <h4>Backups Available</h4>
+        <h3>Backups Available</h3>
         <p>Email, Database, files backup is available. Also create full backup &amp; restore.</p>
       </div>
       <div class="nh-why-card">
         <div class="nh-ico"><i class="fa fa-envelope-o"></i></div>
-        <h4>Unlimited Email Addresses</h4>
+        <h3>Unlimited Email Addresses</h3>
         <p>Create as many email addresses, and email forwards as you need!</p>
       </div>
       <div class="nh-why-card">
         <div class="nh-ico"><i class="fa fa-cloud"></i></div>
-        <h4>Reliable Hardware</h4>
+        <h3>Reliable Hardware</h3>
         <p>If a major vulnerability appears, we develop &amp; apply server-level fixes.</p>
       </div>
       <div class="nh-why-card">
         <div class="nh-ico"><i class="fa fa-headphones"></i></div>
-        <h4>Free 24&times;7/365 Support</h4>
+        <h3>Free 24&times;7/365 Support</h3>
         <p>You can reach our team at any time, day or night.</p>
       </div>
       <div class="nh-why-card">
         <div class="nh-ico"><i class="fa fa-refresh"></i></div>
-        <h4>Autoupdates</h4>
+        <h3>Autoupdates</h3>
         <p>We update WordPress core and plugins to keep your site protected.</p>
       </div>
       <div class="nh-why-card">
         <div class="nh-ico"><i class="fa fa-cloud-upload"></i></div>
-        <h4>CloudFlare Integration</h4>
+        <h3>CloudFlare Integration</h3>
         <p>Cache content and filter malicious traffic before it hits your server.</p>
       </div>
     </div>
@@ -360,7 +364,7 @@
         <li><i class="fa fa-graduation-cap"></i>School Management Software</li>
         <li><i class="fa fa-shopping-cart"></i>E-commerce Website</li>
       </ul>
-      <a href="{{route('web_design')}}" class="nh-btn nh-btn-primary">Read More <i class="fa fa-arrow-right"></i></a>
+      <a href="{{route('web_design')}}" class="nh-btn nh-btn-primary">Explore Web Design <i class="fa fa-arrow-right"></i></a>
     </div>
   </div>
 </section>
@@ -372,11 +376,11 @@
     <div class="nh-title-line"><h2>What More We Offer</h2></div>
 
     <ul class="nh-offer-tabs nav" id="pills-tab" role="tablist">
-      <li><a class="active" id="tab-hosting" data-toggle="pill" href="#HOSTINGTAB" role="tab" aria-controls="HOSTINGTAB" aria-selected="true"><i class="fa fa-database nh-ico"></i><strong>Hosting</strong><small>Shared &amp; Reseller</small></a></li>
-      <li><a id="tab-websites" data-toggle="pill" href="#WEBSITESTAB" role="tab" aria-controls="WEBSITESTAB" aria-selected="false"><i class="fa fa-globe nh-ico"></i><strong>Websites</strong><small>Business &amp; Personal</small></a></li>
-      <li><a id="tab-domains" data-toggle="pill" href="#DOMAINSTAB" role="tab" aria-controls="DOMAINSTAB" aria-selected="false"><i class="fa fa-at nh-ico"></i><strong>Domains</strong><small>Buy &amp; Transfer</small></a></li>
-      <li><a id="tab-ecommerce" data-toggle="pill" href="#ECOMMERCE" role="tab" aria-controls="ECOMMERCE" aria-selected="false"><i class="fa fa-shopping-cart nh-ico"></i><strong>Ecommerce</strong><small>Online Store</small></a></li>
-      <li><a id="tab-seo" data-toggle="pill" href="#MOBILE" role="tab" aria-controls="MOBILE" aria-selected="false"><i class="fa fa-search nh-ico"></i><strong>SEO</strong><small>Grow Your Business</small></a></li>
+      <li role="presentation"><a class="active" id="tab-hosting" data-toggle="pill" href="#HOSTINGTAB" role="tab" aria-controls="HOSTINGTAB" aria-selected="true"><i class="fa fa-database nh-ico"></i><strong>Hosting</strong><small>Shared &amp; Reseller</small></a></li>
+      <li role="presentation"><a id="tab-websites" data-toggle="pill" href="#WEBSITESTAB" role="tab" aria-controls="WEBSITESTAB" aria-selected="false"><i class="fa fa-globe nh-ico"></i><strong>Websites</strong><small>Business &amp; Personal</small></a></li>
+      <li role="presentation"><a id="tab-domains" data-toggle="pill" href="#DOMAINSTAB" role="tab" aria-controls="DOMAINSTAB" aria-selected="false"><i class="fa fa-at nh-ico"></i><strong>Domains</strong><small>Buy &amp; Transfer</small></a></li>
+      <li role="presentation"><a id="tab-ecommerce" data-toggle="pill" href="#ECOMMERCE" role="tab" aria-controls="ECOMMERCE" aria-selected="false"><i class="fa fa-shopping-cart nh-ico"></i><strong>Ecommerce</strong><small>Online Store</small></a></li>
+      <li role="presentation"><a id="tab-seo" data-toggle="pill" href="#MOBILE" role="tab" aria-controls="MOBILE" aria-selected="false"><i class="fa fa-search nh-ico"></i><strong>SEO</strong><small>Grow Your Business</small></a></li>
     </ul>
 
     <div class="tab-content nh-offer-pane">

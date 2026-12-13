@@ -39,7 +39,7 @@
 <header class="nh-header" id="nhHeader">
   <div class="nh-wrap">
     <a href="{{route('index')}}" class="nh-logo">
-      <img src="{{asset('images/'.$nhLogo->logo)}}" alt="Natore-IT Webhosting and Domain Register Service" loading="eager" fetchpriority="high">
+      <img src="{{ \App\Support\Img::url('images/'.$nhLogo->logo, 480) }}" alt="Natore-IT Webhosting and Domain Register Service" loading="eager" fetchpriority="high">
     </a>
 
     <nav class="nh-nav" aria-label="Main menu">
@@ -126,7 +126,7 @@
   <div class="nh-drawer-backdrop" data-drawer-close></div>
   <aside class="nh-drawer-panel" role="dialog" aria-modal="true" aria-label="Main menu">
     <div class="nh-drawer-head">
-      <a href="{{route('index')}}" class="nh-drawer-logo"><img src="{{asset('images/'.$nhSite->logo)}}" alt="Natore-IT Webhosting and Domain Register Service" loading="lazy" decoding="async"></a>
+      <a href="{{route('index')}}" class="nh-drawer-logo"><img src="{{ \App\Support\Img::url('images/'.$nhSite->logo, 480) }}" alt="Natore-IT Webhosting and Domain Register Service" loading="lazy" decoding="async"></a>
       <button type="button" class="nh-drawer-x" data-drawer-close aria-label="Close menu"><i class="fa fa-times"></i></button>
     </div>
 

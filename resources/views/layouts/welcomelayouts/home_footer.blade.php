@@ -29,7 +29,7 @@
     <div class="nh-footer-main">
       {{-- column 1 --}}
       <div class="nh-ft-col">
-        <h5>Hosting Packages</h5>
+        <h2>Hosting Packages</h2>
         <ul class="nh-ft-links">
           <li><a href="{{route('shared_hosting')}}"><i class="fa fa-server"></i><span>Shared Hosting</span></a></li>
           <li><a href="{{route('reseller_hosting')}}"><i class="fa fa-users"></i><span>Reseller Hosting</span></a></li>
@@ -39,7 +39,7 @@
           <li><a href="{{route('master_reseller_hosting')}}"><i class="fa fa-sitemap"></i><span>Master Reseller Hosting</span></a></li>
           <li><a href="{{route('demo_hosting')}}"><i class="fa fa-desktop"></i><span>Demo cPanel</span></a></li>
         </ul>
-        <h5>Follow Us</h5>
+        <h2>Follow Us</h2>
         <ul class="nh-social nh-ft-social">
           @if(!$nhSite->facebook_link==null)
           <li><a href="{{$nhSite->facebook_link}}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook"></i></a></li>
@@ -59,13 +59,13 @@
 
       {{-- column 2 --}}
       <div class="nh-ft-col">
-        <h5>Our Services</h5>
+        <h2>Our Services</h2>
         <ul class="nh-ft-links">
           <li><a href="{{route('web_design')}}"><i class="fa fa-paint-brush"></i><span>Web Design</span></a></li>
           <li><a href="{{route('seo')}}"><i class="fa fa-line-chart"></i><span>SEO</span></a></li>
           <li><a href="{{route('domain')}}"><i class="fa fa-globe"></i><span>Domain Registration</span></a></li>
         </ul>
-        <h5>Resources</h5>
+        <h2>Resources</h2>
         <ul class="nh-ft-links">
           <li><a href="https://blog.natoreit.com/outlook-configuration-step-by-step-webmail/"><i class="fa fa-file-text-o"></i><span>Outlook configuration step by step</span></a></li>
           <li><a href="https://blog.natoreit.com/3-reasons-websites-are-vital-for-small-businesses/"><i class="fa fa-lightbulb-o"></i><span>3 Reasons Websites Are Vital for Small Businesses</span></a></li>
@@ -74,13 +74,13 @@
 
       {{-- column 3 --}}
       <div class="nh-ft-col">
-        <h5>Company</h5>
+        <h2>Company</h2>
         <ul class="nh-ft-links">
           <li><a href="{{route('about_us')}}"><i class="fa fa-building-o"></i><span>About Us</span></a></li>
           <li><a href="{{route('blog')}}"><i class="fa fa-rss"></i><span>News / Blogs</span></a></li>
           <li><a href="{{route('refund_policy')}}"><i class="fa fa-undo"></i><span>Refund Policy</span></a></li>
         </ul>
-        <h5>Support</h5>
+        <h2>Support</h2>
         <ul class="nh-ft-links">
           <li><a href="{{route('contact_us')}}"><i class="fa fa-life-ring"></i><span>Product Support</span></a></li>
           <li><a href="tel:+8801648471607"><i class="fa fa-phone"></i><span>Support Team No :+8801648471607</span></a></li>
@@ -101,7 +101,7 @@
             <span class="nh-ft-pin-tip"><b>Natore-IT</b> Uttara, Dhaka</span>
           </a>
         </div>
-        <h5>Contact Us</h5>
+        <h2>Contact Us</h2>
         <ul class="nh-contact-list">
           <li><span class="nh-ft-ico"><i class="fa fa-map-marker"></i></span><span>House:7, Road 14/C, Sector: 4,<br>Uttara, Dhaka-1230. Bangladesh.</span></li>
           <li><span class="nh-ft-ico"><i class="fa fa-phone"></i></span><span><a href="tel:+8801628092045">+8801628092045</a><br><a href="tel:+8801738611938">+8801738611938</a></span></li>
@@ -109,7 +109,7 @@
           <li><span class="nh-ft-ico"><i class="fa fa-whatsapp"></i></span><span>Whatsapp: <a href="https://wa.me/8801738611938" target="_blank" rel="noopener">+8801738611938</a></span></li>
           <li><span class="nh-ft-ico"><i class="fa fa-envelope"></i></span><span><a href="mailto:info@natoreit.com">info@natoreit.com</a><br><a href="https://www.natoreit.com/">www.natoreit.com</a></span></li>
         </ul>
-        <h5>We Accept</h5>
+        <h2>We Accept</h2>
         <img src="{{asset('images/paymentimg.png')}}" class="nh-pay" alt="Natore-IT Payment Method" loading="lazy" decoding="async">
       </div>
     </div>
@@ -160,7 +160,7 @@
         <span class="nh-wa-ring"></span><span class="nh-wa-ring"></span>
         <svg class="nh-wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.18 1.62 6L4 28l7.2-1.6A12.05 12.05 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm0 21.8c-1.8 0-3.560-.48-5.1-1.4l-.36-.22-4.27.95.97-4.15-.24-.38A9.75 9.75 0 0 1 6.2 15c0-5.42 4.42-9.8 9.84-9.8 5.4 0 9.78 4.38 9.78 9.8s-4.38 9.8-9.78 9.8Zm5.38-7.33c-.3-.15-1.76-.86-2.03-.96-.27-.1-.47-.15-.67.15-.2.3-.77.960-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.180 5.06 4.46.7.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35Z"/></svg>
         <i class="fa fa-times nh-wa-close-ico" aria-hidden="true"></i>
-        <span class="nh-wa-badge">1</span>
+        <span class="nh-wa-badge" data-count="1" aria-hidden="true"></span>
     </button>
     <span class="nh-wa-tip"><i></i>Chat with us</span>
 </div>

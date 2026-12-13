@@ -32,8 +32,14 @@ class SoftwareTab extends Model
     /** All slide image URLs: main image first, then the gallery images. */
     public function slides()
     {
+        return array_map('asset', $this->slidePaths());
+    }
+
+    /** Same images as slides(), as paths relative to /public (for \App\Support\Img). */
+    public function slidePaths()
+    {
         $paths = array_merge($this->image ? [$this->image] : [], (array) ($this->gallery ?: []));
-        return array_map('asset', array_values(array_filter($paths)));
+        return array_values(array_filter($paths));
     }
 
     /** FontAwesome class, accepting "fa-users" or "users". */

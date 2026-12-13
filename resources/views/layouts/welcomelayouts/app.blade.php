@@ -139,13 +139,19 @@
 </script>
 
     <link rel="stylesheet" href="{{asset('https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css')}}">
-    <link rel="stylesheet" href="{{asset('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css')}}">
+    {{-- icons + web font load without blocking the first paint (media="print" trick) --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
+    {{-- old theme CSS: only inner pages still use it, the home page does not --}}
+    @unless(View::hasSection('home_ui'))
     <link rel="stylesheet" href="{{asset('css/style.css')}}">
+    @endunless
     <!--<link rel="stylesheet" href="{{asset('css/animate.css')}}">-->
     {{-- new theme (header, footer, home page) + inner page theme --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"></noscript>
     <link rel="stylesheet" href="{{asset('css/home.css')}}?v={{ filemtime(public_path('css/home.css')) }}">
     @hasSection('home_ui')
     @else
@@ -197,7 +203,9 @@
 @endif
     @include('layouts.welcomelayouts.home_header')
     @hasSection('home_ui')
+    <main id="main">
     @yield('contents')
+    </main>
     @else
     <main class="nh-page-main">
     @yield('contents')

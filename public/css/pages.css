@@ -87,7 +87,7 @@ body.nh-page .hosting-price-package table.table tr td span.best-value {
 /* plan headers */
 body.nh-page .starter-price, body.nh-page .business-price, body.nh-page .premium-price { padding: 30px 10px 6px; text-align: center; }
 body.nh-page .starter-price p, body.nh-page .business-price p, body.nh-page .premium-price p {
-  margin: 0 0 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #7a88a8;
+  margin: 0 0 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #5d6985;
 }
 body.nh-page .business-price p { color: var(--nh-blue); }
 body.nh-page .starter-price h2, body.nh-page .business-price h2, body.nh-page .premium-price h2,
@@ -102,7 +102,7 @@ body.nh-page .starter-price-footer h2 span, body.nh-page .business-price-footer 
 /* "choose perfect plan" cell (was a grey arrow box) */
 body.nh-page table.table tr td .fetured-text { background: none; margin: 0; padding: 18px 26px; text-align: left; }
 body.nh-page table.table tr td .fetured-text::after { display: none; }
-body.nh-page table.table tr td .fetured-text p { margin: 0 0 4px; font-size: 13px; color: #7a88a8; }
+body.nh-page table.table tr td .fetured-text p { margin: 0 0 4px; font-size: 13px; color: #5d6985; }
 body.nh-page table.table tr td .fetured-text h4 { margin: 0; font-size: 22px; font-weight: 700; color: var(--nh-ink); text-transform: none; }
 /* buy buttons */
 body.nh-page table.table tr td .starter-boynow, body.nh-page table.table tr td .business-boynow, body.nh-page table.table tr td .premium-boynow,
@@ -182,7 +182,7 @@ body.nh-page .host-package-grid {
 body.nh-page .host-package-grid:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(16, 42, 100, .1); z-index: 2; }
 body.nh-page .host-package-grid.hightlight { border: 2px solid #2f7bff; box-shadow: 0 18px 44px rgba(47, 123, 255, .16); }
 body.nh-page .host-package-grid.hightlight img { top: -26px; }
-body.nh-page .hosting-packages-title h4 { margin: 0; padding: 26px 10px 8px; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; color: #7a88a8; }
+body.nh-page .hosting-packages-title h4 { margin: 0; padding: 26px 10px 8px; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; color: #5d6985; }
 body.nh-page .host-package-grid.hightlight .hosting-packages-title h4 { color: var(--nh-blue); }
 body.nh-page .hosting-packages-price { background: none !important; color: var(--nh-ink); margin: 0 0 6px; padding: 4px 10px 22px; border-bottom: 1px dashed #e3e9f4; }
 body.nh-page .hosting-packages-price strong { font-size: 36px; font-weight: 700; color: var(--nh-ink); letter-spacing: -.5px; }
@@ -544,7 +544,7 @@ body.nh-page .couponBiox h3 {
   display: inline-block; margin: 0 0 10px; padding: 6px 18px; border-radius: 999px; font-size: 20px; font-weight: 700;
   background: linear-gradient(135deg, #2f7bff, #22a8ff) !important; color: #fff !important; width: auto !important; box-shadow: 0 8px 18px rgba(47, 123, 255, .28);
 }
-body.nh-page .couponBiox h6 { font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #7a88a8; margin: 4px 0 16px; }
+body.nh-page .couponBiox h6 { font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #5d6985; margin: 4px 0 16px; }
 body.nh-page .couponBiox .input-group { border: 2px dashed #b9d2ff; border-radius: 12px; overflow: hidden; background: #f5f9ff; }
 body.nh-page .couponBiox .input-group .form-control { border: 0; background: transparent; min-height: 46px; font-weight: 700; letter-spacing: 2px; color: var(--nh-ink); text-align: center; }
 body.nh-page .couponBiox .input-group-text { border: 0; border-radius: 0; background: var(--nh-blue); color: #fff; padding: 0 16px; cursor: pointer; }

@@ -11,7 +11,7 @@ body.nh-home {
   --nh-blue-100: #dde9ff;
   --nh-ink: #0d1b3e;
   --nh-text: #3b4764;
-  --nh-muted: #7a86a3;
+  --nh-muted: #5d6985;
   --nh-line: #e3eaf6;
   --nh-navy: #0a1c55;
   --nh-navy-2: #061238;
@@ -136,7 +136,7 @@ body.nh-home img { max-width: 100%; height: auto; }
 .nh-header-cta { flex: 0 0 auto; }
 .nh-header.is-stuck .nh-wrap { min-height: 66px; }
 .nh-logo { flex: 0 0 auto; display: block; }
-body.nh-home .nh-logo img { height: 48px; width: auto; max-width: 220px; display: block; transition: height .25s; }
+body.nh-home .nh-logo img { height: 48px; width: auto; max-width: 220px; object-fit: contain; object-position: left center; display: block; transition: height .25s; }
 body.nh-home .nh-header.is-stuck .nh-logo img { height: 42px; }
 
 .nh-nav > ul {
@@ -322,7 +322,7 @@ body.nh-home .nh-burger i { color: #fff; background: none; padding: 0; border-ra
 .nh-pack-head .nh-kicker::before, .nh-pack-head .nh-kicker::after { content: ""; width: 26px; height: 1.5px; background: currentColor; opacity: .6; }
 .nh-pack-head h1 { font-size: 27px; font-weight: 600; margin: 10px 0 8px; letter-spacing: -.3px; color: var(--nh-ink); }
 .nh-pack-head h1 .nh-dim { color: #b9c6dd; font-weight: 400; margin: 0 4px; }
-.nh-pack-head p { margin: 0; color: #6b7a96; font-size: 15px; }
+.nh-pack-head p { margin: 0; color: #5d6985; font-size: 15px; }
 .nh-packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
 .nh-pack {
   position: relative; background: #fff; border-radius: 20px; border: 1px solid #e8eef8;
@@ -379,7 +379,7 @@ body.nh-home .nh-pack.is-popular .nh-btn { background: linear-gradient(135deg, #
 }
 .nh-why-card:hover { transform: translateY(-4px); }
 .nh-why-card .nh-ico { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; background: #fff; color: var(--nh-blue); box-shadow: 0 6px 16px rgba(11, 92, 255, .15); display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.nh-why-card h4 { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.nh-why-card h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
 .nh-why-card p { font-size: 12.5px; line-height: 1.5; color: var(--nh-muted); margin: 0; }
 
 /* =========================================================
@@ -540,7 +540,7 @@ body.nh-home .nh-ft-world { height: auto; }
 /* first column has no divider */
 .nh-ft-col { border-left: 1.5px solid var(--ft-line); padding: 0 14px 0 26px; }
 .nh-ft-col:first-child { border-left: 0; padding-left: 0; }
-body.nh-home .nh-footer h5 { color: #fff; font-size: 19px; white-space: nowrap; font-weight: 600; margin: 0 0 12px; }
+body.nh-home .nh-footer h2, body.nh-home .nh-footer h5 { color: #fff; font-size: 19px; line-height: 1.2; white-space: nowrap; font-weight: 600; margin: 0 0 12px; }
 .nh-footer ul { list-style: none; margin: 0 0 20px; padding: 0; }
 .nh-ft-links a { display: grid; grid-template-columns: 18px 1fr 8px; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; line-height: 1.45; }
 .nh-ft-links a i { color: #7cc4ff; font-size: 15px; text-align: center; transition: transform .2s; }
@@ -551,6 +551,7 @@ body.nh-home .nh-footer h5 { color: #fff; font-size: 19px; white-space: nowrap; 
 .nh-pay { background: #fff; border-radius: 8px; padding: 5px; max-width: 100%; width: 262px; }
 
 .nh-contact-list li { display: flex; gap: 12px; align-items: center; padding: 4px 0; font-size: 14px; line-height: 1.55; color: #e3ecff; }
+.nh-contact-list li a { display: inline-block; padding: 2px 0; } /* 24px tap height */
 .nh-ft-ico {
   flex: 0 0 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #e2f2ff, #92ceff); color: #0a1f5c; box-shadow: 0 8px 20px rgba(63, 160, 255, .3);
@@ -760,6 +761,7 @@ html.lenis, html.lenis body { height: auto; }
   position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; border: 2px solid #fff;
   background: #ff3b5c; color: #fff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; animation: nhWaPop .4s 2.2s both;
 }
+.nh-wa-badge::after { content: attr(data-count); } /* number drawn by CSS so it is not part of the button label */
 .nh-wa.is-seen .nh-wa-badge { display: none; }
 .nh-wa-tip {
   position: absolute; right: 74px; bottom: 15px; padding: 8px 14px; border-radius: 12px; white-space: nowrap; pointer-events: none;
@@ -956,7 +958,7 @@ html.lenis, html.lenis body { height: auto; }
 .nh-soft-bar i:nth-child(2) { background: #ffbd2e; } .nh-soft-bar i:nth-child(3) { background: #28c941; }
 .nh-soft-bar span {
   flex: 0 1 380px; margin: 0 auto; padding: 5px 14px; border-radius: 8px; background: #fff; border: 1px solid #e3eaf5;
-  color: #7a88a8; font-size: 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: #5d6985; font-size: 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .nh-soft-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; background: #f3f6fb; }
 .nh-soft-frame img.is-photo { object-position: center 38%; }
@@ -973,9 +975,11 @@ html.lenis, html.lenis body { height: auto; }
 .nh-soft-nav.is-prev { left: 14px; } .nh-soft-nav.is-next { right: 14px; }
 .nh-soft-slider:hover .nh-soft-nav, .nh-soft-nav:focus-visible { opacity: 1; }
 .nh-soft-nav:hover { background: var(--nh-blue); color: #fff; }
-.nh-soft-dots { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 2; display: flex; justify-content: center; gap: 8px; }
-.nh-soft-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 9px; background: rgba(31, 59, 115, .28); cursor: pointer; transition: width .3s, background .3s; }
-.nh-soft-dots button.is-active { width: 26px; background: var(--nh-blue); }
+.nh-soft-dots { position: absolute; left: 0; right: 0; bottom: 4px; z-index: 2; display: flex; justify-content: center; gap: 0; }
+/* 24px tap area (a11y target-size); the visible dot is the ::before */
+.nh-soft-dots button { min-width: 24px; height: 24px; padding: 0 4px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.nh-soft-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: rgba(31, 59, 115, .28); transition: width .3s, background .3s; }
+.nh-soft-dots button.is-active::before { width: 26px; background: var(--nh-blue); }
 @media (hover: none) { .nh-soft-nav { opacity: 1; width: 32px; height: 32px; margin-top: -16px; font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { .nh-soft-track { transition: none; } }
 .nh-soft-foot {
@@ -1073,9 +1077,9 @@ img.nh-img-in { animation: nhImgIn .45s ease-out; }
 
 /* below-the-fold home sections + footer: the browser skips laying out / painting them
    until they come near the screen, so the first screen appears faster */
-body.nh-home > section.nh-why,
-body.nh-home > section.nh-builder,
-body.nh-home > section.nh-section:not(.nh-soft):not(.nh-why):not(.nh-builder),
+body.nh-home > main > section.nh-why,
+body.nh-home > main > section.nh-builder,
+body.nh-home > main > section.nh-section:not(.nh-soft):not(.nh-why):not(.nh-builder),
 body.nh-home > footer.nh-footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 760px;
@@ -1133,8 +1137,8 @@ body.nh-home > footer.nh-footer {
   .nh-soft-bar span { font-size: 10px; padding: 2px 8px; }
   .nh-soft-nav { width: 28px; height: 28px; margin-top: -14px; font-size: 16px; }
   .nh-soft-nav.is-prev { left: 6px; } .nh-soft-nav.is-next { right: 6px; }
-  .nh-soft-dots { bottom: 6px; gap: 5px; }
-  .nh-soft-dots button { width: 6px; height: 6px; } .nh-soft-dots button.is-active { width: 16px; }
+  .nh-soft-dots { bottom: 0; }
+  .nh-soft-dots button { padding: 0 1px; } .nh-soft-dots button::before { width: 6px; height: 6px; } .nh-soft-dots button.is-active::before { width: 16px; }
   .nh-soft-foot { gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; }
   .nh-soft-foot strong { font-size: 15.5px; }
   .nh-soft-foot span { font-size: 13px; line-height: 1.55; }
@@ -1144,7 +1148,7 @@ body.nh-home > footer.nh-footer {
   .nh-why-grid { gap: 10px; }
   .nh-why-card { padding: 14px 10px; border-radius: 14px; }
   .nh-why-card .nh-ico { width: 40px; height: 40px; font-size: 17px; margin-bottom: 8px; }
-  .nh-why-card h4 { font-size: 13px; margin-bottom: 4px; }
+  .nh-why-card h3 { font-size: 13px; margin-bottom: 4px; }
   .nh-why-card p { font-size: 11.5px; line-height: 1.45; }
 
   /* website builder */
@@ -1277,7 +1281,7 @@ li.is-expanded > .nh-dn-toggle .nh-dn-caret { transform: rotate(180deg); color: 
 .nh-drawer-foot { padding: 12px 14px 14px; border-top: 1px solid #e8eef9; background: #fff; border-bottom-left-radius: 22px; }
 .nh-drawer-help { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .nh-drawer-help > div { flex: 1; min-width: 0; }
-.nh-drawer-help small { display: block; color: #7a86a3; font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .4px; }
+.nh-drawer-help small { display: block; color: #5d6985; font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .4px; }
 .nh-drawer-help strong { display: block; color: #0d1b3e; font-size: 16px; font-weight: 700; letter-spacing: .3px; }
 .nh-live-dot { flex: 0 0 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, .6); animation: nhLiveDot 1.8s infinite; }
 @keyframes nhLiveDot { 70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
