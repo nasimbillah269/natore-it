@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ঘুরন্ত টিম কার্ড</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e1f8,#150d22);--ink:light-dark(#1d1030,#f4eefc);--hot:light-dark(#b4124f,#ff7aa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Anek Bangla","Noto Sans Bengali",sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--hot);outline-offset:-4px}
+</style>
+</head>
+<body>
+<style id="ringCss">
+.tr{position:relative;overflow:hidden;background:var(--bg,#e9e1f8);color:var(--ink,#1d1030);font-family:"Anek Bangla","Noto Sans Bengali",sans-serif;min-height:100vh;min-height:100svh;display:grid;align-content:center}
+.tr *{box-sizing:border-box}
+.tr-line{position:absolute;top:50%;left:0;display:flex;width:max-content;margin-top:-.8em;font-size:clamp(52px,9vw,116px);line-height:1.5;font-weight:700;white-space:nowrap;animation:tr-go 38s linear infinite}
+.tr-line span{padding-right:.6em}
+@keyframes tr-go{to{transform:translateX(-50%)}}
+.tr-stage{position:relative;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tr-stage.held{cursor:grabbing}
+.tr-ring{position:relative;transform-style:preserve-3d}
+.tr-card{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:22px;color:#fff;background:#231436}
+.tr-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tr-card::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,var(--c) 72%)}
+.tr-card figcaption{position:absolute;z-index:1;inset:auto 0 0;padding:0 8% 8%}
+.tr-card b{display:block;font-size:clamp(20px,2.4vw,27px);line-height:1.25}
+.tr-card p{margin:4px 0 0;font-size:15px;line-height:1.4}
+.tr-role{position:absolute;z-index:1;top:16px;left:16px;max-width:calc(100% - 32px);padding:5px 12px;border-radius:10px;background:#140a20b8;font-size:14px}
+.tr-shade{position:absolute;z-index:2;inset:0;background:#0c0616;opacity:0}
+@media(prefers-reduced-motion:reduce){.tr-line{animation:none}}
+</style>
+<section class="tr" id="teamRing" tabindex="0" aria-label="আমাদের টিম: ঘুরন্ত ছবি, স্পেস চাপলে থামে"></section>
+
+<script>
+// ===== শুধু এই অংশটুকু বদলান =====
+// photo-তে ছবির ঠিকানা দিন, যেমন 'images/rahim.jpg'। ফাঁকা থাকলে নমুনা মুখ দেখাবে।
+// নতুন সদস্যের জন্য একটা লাইন কপি করে নিচে বসান।
+const LINE = 'আমাদের টিমের মানুষগুলো'; // পেছনে ভেসে যাওয়া লেখা
+const TEAM = [
+  { photo: '', name: 'সদস্য ১', role: 'প্রতিষ্ঠাতা', about: 'টিমের লক্ষ্য ঠিক করেন' },
+  { photo: '', name: 'সদস্য ২', role: 'ডিজাইনার', about: 'সবকিছু সহজ ও সুন্দর করেন' },
+  { photo: '', name: 'সদস্য ৩', role: 'ডেভেলপার', about: 'আইডিয়াকে কাজে রূপ দেন' },
+  { photo: '', name: 'সদস্য ৪', role: 'মার্কেটিং', about: 'মানুষের কাছে পৌঁছে দেন' },
+  { photo: '', name: 'সদস্য ৫', role: 'প্রজেক্ট ম্যানেজার', about: 'সময়মতো কাজ শেষ করান' },
+  { photo: '', name: 'সদস্য ৬', role: 'গ্রাহক সেবা', about: 'সবার কথা মন দিয়ে শোনেন' },
+];
+</script>
+
+<script id="ringJs">
+function teamRing(root, team, line) {
+  const COLORS = ['#2b0a63', '#04205e', '#04302f', '#4a0f22', '#0b3b22', '#4b1d05'];
+  root.innerHTML = `<div class="tr-line" aria-hidden="true"></div><div class="tr-stage"><div class="tr-ring"></div></div>`;
+  const text = root.querySelector('.tr-line'), stage = root.querySelector('.tr-stage'), ring = root.querySelector('.tr-ring');
+  for (let i = 0; i < 6; i++) { const s = document.createElement('span'); s.textContent = line; text.append(s); }
+
+  const SPEED = 20; // প্রতি সেকেন্ডে কত ডিগ্রি ঘুরবে
+  let cards = [], step = 60, angle = -18, speed = 0, goal = null, held = false, hover = false, seen = true, last = 0, x0 = 0;
+  let playing = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function layout() {
+    const W = root.clientWidth, n = cards.length;
+    const w = Math.max(Math.min(280, W * .3), Math.min(200, W * .48)), h = w * 1.5;
+    const r = w / 2 / Math.tan(Math.PI / n) + w * .12;
+    stage.style.height = h * 1.3 + 'px';
+    stage.style.perspective = r * 4.5 + 'px';
+    ring.style.width = w + 'px'; ring.style.height = h + 'px';
+    ring.dataset.r = r;
+    cards.forEach((c, i) => c.style.transform = `rotateY(${i * step}deg) translateZ(${r}px)`);
+    paint();
+  }
+  function paint() {
+    ring.style.transform = `translateZ(${-ring.dataset.r}px) rotateY(${angle}deg)`;
+    cards.forEach((c, i) => {
+      const front = Math.cos((angle + i * step) * Math.PI / 180);
+      c.lastChild.style.opacity = (.3 * (1 - front)).toFixed(3);
+    });
+  }
+  function set(list) {
+    let all = list.slice();
+    while (all.length && all.length < 5) all = all.concat(list); // কম সদস্য হলেও বৃত্ত ভরা থাকে
+    step = 360 / (all.length || 1);
+    goal = null;
+    cards = all.map((m, i) => {
+      const f = document.createElement('figure'); f.className = 'tr-card';
+      f.style.setProperty('--c', COLORS[i % list.length % COLORS.length]);
+      f.innerHTML = '<img draggable="false"><span class="tr-role"></span><figcaption><b></b><p></p></figcaption><div class="tr-shade"></div>';
+      f.children[0].src = m.photo; f.children[0].alt = m.name;
+      f.children[1].textContent = m.role; f.children[1].hidden = !m.role;
+      f.querySelector('b').textContent = m.name; f.querySelector('p').textContent = m.about || '';
+      if (i >= list.length) f.setAttribute('aria-hidden', 'true');
+      return f;
+    });
+    ring.replaceChildren(...cards); layout();
+  }
+  function tick(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    if (seen && !held) {
+      if (goal !== null) {
+        angle += (goal - angle) * Math.min(1, dt * 7);
+        if (Math.abs(goal - angle) < .1) { angle = goal; goal = null; speed = 0; }
+        paint();
+      } else {
+        const want = playing ? (hover ? -SPEED * .25 : -SPEED) : 0;
+        speed += (want - speed) * Math.min(1, dt * 2.2);
+        if (Math.abs(speed) > .05) { angle += speed * dt; paint(); }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  const move = d => { goal = (Math.round((goal ?? angle) / step) + d) * step; };
+  root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') move(1); if (e.key === 'ArrowRight') move(-1); if (e.key === ' ') { e.preventDefault(); playing = !playing; } });
+  let t0 = 0, far = 0;
+  stage.addEventListener('pointerdown', e => { held = true; far = 0; goal = null; speed = 0; x0 = e.clientX; t0 = e.timeStamp; stage.setPointerCapture(e.pointerId); stage.classList.add('held'); });
+  stage.addEventListener('pointermove', e => {
+    if (!held) return;
+    const d = (e.clientX - x0) * .35, dt = Math.max(8, e.timeStamp - t0) / 1000;
+    angle += d; far += Math.abs(d); speed = Math.max(-300, Math.min(300, d / dt)); x0 = e.clientX; t0 = e.timeStamp; paint();
+  });
+  // না টেনে শুধু চাপ দিলে থামে, আবার চাপ দিলে চলে
+  stage.addEventListener('click', () => { if (far < 2) playing = !playing; });
+  const drop = () => { held = false; stage.classList.remove('held'); };
+  stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+  stage.addEventListener('pointerenter', e => hover = e.pointerType === 'mouse');
+  stage.addEventListener('pointerleave', () => hover = false);
+  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(root);
+  let width = 0;
+  new ResizeObserver(() => { if (root.clientWidth !== width) { width = root.clientWidth; layout(); } }).observe(root);
+  set(team); requestAnimationFrame(tick);
+  return { set };
+}
+</script>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // নমুনা মুখ: [পটভূমি ১, পটভূমি ২, ত্বক, চুল, জামা, চুলের ধরন]
+  const LOOK = [
+    ['#a58bff', '#5a2fc2', '#c98d62', '#1b1218', '#f2e6d4', 'short'], ['#7fd6ff', '#1565b8', '#dba47c', '#23306e', '#f7c844', 'scarf'],
+    ['#8fe0d0', '#14716c', '#b97a50', '#17110f', '#ef6a4c', 'beard'], ['#ffb39c', '#bf3a48', '#d79c72', '#2a1512', '#3f2b6b', 'long'],
+    ['#b4eda0', '#23854c', '#a96c45', '#120d0c', '#ffffff', 'glasses'], ['#ffd58a', '#d06a1c', '#d39a70', '#1f1413', '#156e7b', 'bun']];
+  function face(i) {
+    const [a, b, s, h, c, k] = LOOK[i % LOOK.length];
+    const back = { long: `<path d="M88 200Q80 88 150 84T212 200L222 312H78Z" fill="${h}"/>`, bun: `<circle cx="150" cy="82" r="29" fill="${h}"/>`, scarf: `<path d="M80 190Q78 84 150 82T220 190Q222 270 244 326H56Q80 270 80 190Z" fill="${h}"/>` }[k] || '';
+    const top = k === 'scarf' ? `<path fill-rule="evenodd" d="M82 190Q80 84 150 82T218 190Q220 262 150 284Q80 262 82 190ZM103 184Q104 252 150 252T197 184Q194 120 150 120T103 184Z" fill="${h}"/><path d="M86 226Q150 330 216 226L232 326Q150 366 68 326Z" fill="${h}"/><path d="M92 250Q150 330 210 246" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5"/>`
+      : k === 'long' || k === 'bun' ? `<path d="M98 186Q92 98 152 98T202 186Q196 146 164 128Q128 150 98 186Z" fill="${h}"/>`
+      : `<path d="M97 178Q84 110 128 100Q150 78 182 96Q216 108 203 178Q199 150 186 138Q150 146 122 134Q104 148 97 178Z" fill="${h}"/>`;
+    const beard = k === 'beard' ? `<path d="M99 192Q102 262 150 266T201 192Q194 222 172 218Q150 208 128 218Q106 222 99 192Z" fill="${h}"/>` : '';
+    const specs = k === 'glasses' ? `<g fill="#fff" fill-opacity=".2" stroke="#16101c" stroke-width="4"><rect x="108" y="174" width="36" height="27" rx="10"/><rect x="156" y="174" width="36" height="27" rx="10"/><path d="M144 184h12"/></g>` : '';
+    return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><clipPath id="f"><path d="M99 176Q98 258 150 260T201 176Q200 108 150 108T99 176Z"/></clipPath><clipPath id="t"><path d="M18 450Q22 318 112 300H188Q278 318 282 450Z"/></clipPath></defs><rect width="300" height="450" fill="url(#g)"/><path d="M-20 0H130L-20 330Z" fill="#fff" opacity=".16"/><circle cx="262" cy="96" r="92" fill="${b}" opacity=".55"/>${back}<path d="M124 236H176V306Q150 334 124 306Z" fill="${s}"/><path d="M124 252Q150 278 176 246V270Q150 296 124 274Z" opacity=".22"/><path d="M18 450Q22 318 112 300Q150 340 188 300Q278 318 282 450Z" fill="${c}"/><path clip-path="url(#t)" d="M196 290Q236 370 222 450H300V290Z" opacity=".14"/><g clip-path="url(#f)"><rect x="90" y="100" width="120" height="170" fill="${s}"/><path d="M176 100Q194 190 158 270H220V100Z" opacity=".13"/></g>${beard}<g fill="#1a1014"><ellipse cx="128" cy="187" rx="5" ry="6"/><ellipse cx="173" cy="187" rx="5" ry="6"/></g><g fill="none" stroke="#1a1014" stroke-width="4" stroke-linecap="round"><path d="M117 170Q128 163 138 169M163 169Q174 163 184 170"/></g><path d="M151 190Q157 207 148 209" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M132 224Q150 243 170 224Q150 230 132 224Z" fill="#fff" stroke="#7a2f2a" stroke-width="2.5" stroke-linejoin="round"/>${top}${specs}</svg>`);
+  }
+  teamRing($('teamRing'), TEAM.map((m, i) => ({ ...m, photo: m.photo || face(i) })), LINE);
+}
+</script>
+</body>
+</html>
